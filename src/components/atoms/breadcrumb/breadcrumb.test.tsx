@@ -110,17 +110,22 @@ describe('BreadcrumbSeparator', () => {
 
   it('Should render as default', () => {
     render(<BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID} />);
+
     const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
+    const icon = separator.querySelector('svg')!;
+
     expect(separator.getAttribute('data-direction')).toBe('right');
     expect(separator.getAttribute('data-current')).toBe('false');
     expect(separator.getAttribute('aria-hidden')).toBe('true');
     expect(separator.getAttribute('role')).toBe('presentation');
+    expect(icon.classList.contains('lucide-chevron-right')).toBeTruthy();
   });
 
   it('Should apply left direction ', () => {
     render(<BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID} direction='left' />);
     const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
     expect(separator.getAttribute('data-direction')).toBe('left');
+    expect(separator.querySelector('.lucide-chevron-left')).toBeTruthy();
   });
 
   it('Should apply current flag', () => {

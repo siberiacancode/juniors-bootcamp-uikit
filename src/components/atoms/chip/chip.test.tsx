@@ -34,7 +34,10 @@ it('Should render as default', () => {
 
 it('Should render default icon', () => {
   render(<Chip data-testid={CHIP_TEST_ID}>Chip</Chip>);
+
   const chip = screen.getByTestId(CHIP_TEST_ID);
+
+  expect(chip.querySelector(`.${styles.icon}`)).toBeTruthy();
   expect(chip.querySelector('svg')).toBeTruthy();
 });
 

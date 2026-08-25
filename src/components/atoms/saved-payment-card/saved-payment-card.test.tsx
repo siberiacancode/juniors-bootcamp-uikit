@@ -18,8 +18,13 @@ testConformance(<SavedPaymentCard />, {
 
 it('Should render as default', () => {
   render(<SavedPaymentCard data-testid={SAVED_PAYMENT_CARD_TEST_ID} />);
-  expect(screen.getByTestId(SAVED_PAYMENT_CARD_TEST_ID).getAttribute('type')).toBe('button');
-  expect(screen.getByTestId(SAVED_PAYMENT_CARD_TEST_ID).textContent).toContain('*0000');
+
+  const card = screen.getByTestId(SAVED_PAYMENT_CARD_TEST_ID);
+
+  expect(card.getAttribute('type')).toBe('button');
+  expect(card.getAttribute('aria-pressed')).toBe('false');
+  expect(card.getAttribute('data-state')).toBe('default');
+  expect(card.textContent).toContain('*0000');
 });
 
 it('Should render selected state', () => {

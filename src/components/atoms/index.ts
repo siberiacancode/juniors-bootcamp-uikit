@@ -1,3 +1,4 @@
+export * from './avatar/avatar';
 export * from './breadcrumb/breadcrumb';
 export * from './button/button';
 export * from './chip/chip';

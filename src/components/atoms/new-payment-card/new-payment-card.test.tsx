@@ -18,25 +18,41 @@ testConformance(<NewPaymentCard>Add card</NewPaymentCard>, {
 
 it('Should render as default', () => {
   render(<NewPaymentCard data-testid={NEW_PAYMENT_CARD_TEST_ID}>Add card</NewPaymentCard>);
-  expect(screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID).textContent).toContain('Add card');
+
+  const card = screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID);
+
+  expect(card.textContent).toContain('Add card');
+  expect(card.getAttribute('aria-pressed')).toBe('false');
+  expect(card.getAttribute('data-state')).toBe('default');
+  expect(card.getAttribute('type')).toBe('button');
 });
 
 it('Should render selected state', () => {
   render(<NewPaymentCard selected data-testid={NEW_PAYMENT_CARD_TEST_ID} />);
+
   const card = screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID);
+
   expect(card.getAttribute('aria-pressed')).toBe('true');
   expect(card.getAttribute('data-state')).toBe('selected');
 });
 
-it('Should not render the label wrapper without children', () => {
-  const { container } = render(<NewPaymentCard data-testid={NEW_PAYMENT_CARD_TEST_ID} />);
-  expect(container.querySelector(`.${styles.new_payment_card_label}`)).toBeNull();
+it('Should override type', () => {
+  render(
+    <NewPaymentCard data-testid={NEW_PAYMENT_CARD_TEST_ID} type='submit'>
+      Add card
+    </NewPaymentCard>
+  );
+
+  expect(screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID).getAttribute('type')).toBe('submit');
 });
 
 it('Should handle click', () => {
   const onClick = vi.fn();
+
   render(<NewPaymentCard data-testid={NEW_PAYMENT_CARD_TEST_ID} onClick={onClick} />);
+
   screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID).click();
+
   expect(onClick).toHaveBeenCalledTimes(1);
 });
 
@@ -44,7 +60,10 @@ it('Should be disabled', () => {
   const onClick = vi.fn();
   render(<NewPaymentCard disabled data-testid={NEW_PAYMENT_CARD_TEST_ID} onClick={onClick} />);
   const card = screen.getByTestId(NEW_PAYMENT_CARD_TEST_ID);
+
   expect(card.hasAttribute('disabled')).toBeTruthy();
+
   card.click();
+
   expect(onClick).not.toHaveBeenCalled();
 });

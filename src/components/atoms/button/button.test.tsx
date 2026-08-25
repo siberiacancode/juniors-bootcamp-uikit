@@ -25,7 +25,9 @@ it('Should render as default', () => {
   render(<Button data-testid={BUTTON_TEST_ID} />);
   const button = screen.getByTestId(BUTTON_TEST_ID);
   expect(button.getAttribute('data-variant')).toBe('primary');
-  expect(button.getAttribute('data-size')).toBe('lg');
+  expect(button.getAttribute('data-size')).toBe('md');
+  expect(button.classList.contains(styles.primary)).toBeTruthy();
+  expect(button.classList.contains(styles.md)).toBeTruthy();
 });
 
 VARIANTS.forEach((variant) => {

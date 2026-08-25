@@ -33,7 +33,7 @@ const TEXTAREA_TEST_ID = 'input-group-textarea';
 
 describe('InputGroup', () => {
   testConformance(<InputGroup />, {
-    tag: 'DIV',
+    tag: 'LABEL',
     slot: 'input-group',
     rootClass: styles.input_group
   });
@@ -43,7 +43,6 @@ describe('InputGroup', () => {
     const inputGroup = screen.getByTestId(INPUT_GROUP_TEST_ID);
 
     expect(inputGroup.getAttribute('data-size')).toBe('md');
-    expect(inputGroup.getAttribute('role')).toBe('group');
   });
 
   SIZES.forEach((size) => {
@@ -62,7 +61,9 @@ describe('InputGroup', () => {
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>
+
         <InputGroupInput aria-label='Search' placeholder='Text' />
+
         <InputGroupAddon align='inline-end'>
           <InputGroupButton aria-label='Clear'>x</InputGroupButton>
         </InputGroupAddon>
@@ -87,7 +88,6 @@ describe('InputGroupAddon', () => {
     const addon = screen.getByTestId(ADDON_TEST_ID);
 
     expect(addon.getAttribute('data-align')).toBe('inline-start');
-    expect(addon.getAttribute('role')).toBe('group');
   });
 
   ADDON_ALIGNS.forEach((align) => {
@@ -100,46 +100,21 @@ describe('InputGroupAddon', () => {
     });
   });
 
-  it('Should focus the control when the addon is clicked', () => {
-    render(
-      <InputGroup>
-        <InputGroupAddon data-testid={ADDON_TEST_ID}>
-          <SearchIcon />
-        </InputGroupAddon>
-        <InputGroupInput aria-label='Search' />
-      </InputGroup>
-    );
-
-    fireEvent.click(screen.getByTestId(ADDON_TEST_ID));
-    expect(document.activeElement).toBe(screen.getByLabelText('Search'));
-  });
-
-  it('Should not focus the control when a button inside the addon is clicked', () => {
-    render(
-      <InputGroup>
-        <InputGroupInput aria-label='Search' />
-        <InputGroupAddon align='inline-end'>
-          <InputGroupButton aria-label='Clear'>x</InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-    );
-
-    fireEvent.click(screen.getByLabelText('Clear'));
-    expect(document.activeElement).not.toBe(screen.getByLabelText('Search'));
-  });
-
   it('Should call a custom onClick', () => {
     const onClick = vi.fn();
+
     render(
       <InputGroup>
         <InputGroupAddon data-testid={ADDON_TEST_ID} onClick={onClick}>
           <SearchIcon />
         </InputGroupAddon>
+
         <InputGroupInput aria-label='Search' />
       </InputGroup>
     );
 
     fireEvent.click(screen.getByTestId(ADDON_TEST_ID));
+
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });

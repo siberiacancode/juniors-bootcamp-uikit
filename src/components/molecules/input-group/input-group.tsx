@@ -16,16 +16,15 @@ export type InputGroupSize = InputSize;
 export type InputGroupAddonAlign = 'block-end' | 'block-start' | 'inline-end' | 'inline-start';
 export type InputGroupButtonSize = ButtonSize;
 
-export interface InputGroupProps extends ComponentProps<'div'> {
+export type InputGroupProps = ComponentProps<'label'> & {
   size?: InputGroupSize;
-}
+};
 
 export const InputGroup = ({ className, size = 'md', ...props }: InputGroupProps) => (
-  <div
+  <label
     className={cn(styles.input_group, styles[size], className)}
     data-size={size}
     data-slot='input-group'
-    role='group'
     {...props}
   />
 );
@@ -37,24 +36,12 @@ export interface InputGroupAddonProps extends ComponentProps<'div'> {
 export const InputGroupAddon = ({
   align = 'inline-start',
   className,
-  onClick,
   ...props
 }: InputGroupAddonProps) => (
   <div
     className={cn(styles.input_group_addon, styles[align], className)}
     data-align={align}
     data-slot='input-group-addon'
-    role='group'
-    onClick={(event) => {
-      onClick?.(event);
-
-      if ((event.target as HTMLElement).closest('button')) return;
-
-      event.currentTarget
-        .closest('[data-slot="input-group"]')
-        ?.querySelector<HTMLElement>('input, textarea')
-        ?.focus();
-    }}
     {...props}
   />
 );

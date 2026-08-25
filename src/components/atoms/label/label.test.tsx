@@ -16,6 +16,15 @@ testConformance(<Label>Label</Label>, {
   asChildTag: 'div'
 });
 
+it('Should render as default', () => {
+  render(<Label data-testid={LABEL_TEST_ID}>Email</Label>);
+
+  const label = screen.getByTestId(LABEL_TEST_ID);
+
+  expect(label.textContent).toBe('Email');
+  expect(label.querySelector("[data-slot='label-asterisk']")).toBeNull();
+});
+
 it('Should render asterisk', () => {
   render(
     <Label asterisk data-testid={LABEL_TEST_ID}>
