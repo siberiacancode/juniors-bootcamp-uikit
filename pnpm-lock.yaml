@@ -86,15 +86,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^4.1.10
         version: 4.1.10(@vitest/browser@4.1.10)(vitest@4.1.10)
-      add:
-        specifier: ^2.0.9
-        version: 2.0.9
       globals:
         specifier: ^17.7.0
         version: 17.7.0
-      lefthook:
-        specifier: ^2.1.10
-        version: 2.1.10
       storybook:
         specifier: ^10.5.0
         version: 10.5.0(@types/react@19.2.17)(prettier@3.9.5)(react@19.2.7)
@@ -3977,12 +3971,6 @@ packages:
       }
     engines: { node: '>=0.4.0' }
     hasBin: true
-
-  add@2.0.9:
-    resolution:
-      {
-        integrity: sha512-a6+u7hP0xmII7EBQenAIb6oMp9/vcW6EmrsD0ngUbLnE69Xtwj4yCbmHLUi5LZ6ggJB+AufHTaDbW1XBiYJwFw==
-      }
 
   agent-base@7.1.4:
     resolution:
@@ -11280,8 +11268,6 @@ snapshots:
       acorn: 8.17.0
 
   acorn@8.17.0: {}
-
-  add@2.0.9: {}
 
   agent-base@7.1.4: {}
 
