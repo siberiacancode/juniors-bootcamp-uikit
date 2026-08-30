@@ -1,23 +1,9 @@
-@font-face {
-  font-family: 'Nunito';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 1000;
-  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2')
-    format('woff2-variations');
-}
-
-@font-face {
-  font-family: 'Pixelify Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400 700;
-  src: url('@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2')
-    format('woff2-variations');
-}
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/pixelify-sans';
 
 :root {
-  --font-sans: 'Nunito', system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-pixelify-sans: 'Pixelify Sans Variable', sans-serif;
 
   /* Neutral */
   --color-neutral-50: #fbfbfb;

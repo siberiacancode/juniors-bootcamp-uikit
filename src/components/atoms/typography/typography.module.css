@@ -4,6 +4,10 @@
   margin: 0;
 }
 
+.pixelify {
+  font-family: var(--font-pixelify-sans);
+}
+
 .display {
   font-size: 56px;
   line-height: 1;

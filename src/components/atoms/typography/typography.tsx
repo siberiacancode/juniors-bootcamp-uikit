@@ -58,6 +58,7 @@ export type TypographyVariant =
 export type TypographyProps<Tag extends TypographyTag = 'div'> = ComponentProps<Tag> & {
   as?: Tag;
   asChild?: boolean;
+  pixelify?: boolean;
   variant?: TypographyVariant;
 };
 
@@ -65,13 +66,14 @@ export const Typography = <Tag extends TypographyTag = 'div'>({
   as = 'div' as Tag,
   className,
   asChild = false,
+  pixelify = false,
   variant = 'body-md',
   ...props
 }: TypographyProps<Tag>) => {
   const Component = asChild ? Slot.Root : as;
   return (
     <Component
-      className={cn(typographyVariants({ variant }), className)}
+      className={cn(typographyVariants({ pixelify, variant }), className)}
       data-slot='typography'
       data-variant={variant}
       {...(props as any)}

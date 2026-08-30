@@ -65,6 +65,15 @@ it('Should render as the tag from the "as" prop', () => {
   expect(screen.getByTestId(TYPOGRAPHY_TEST_ID).tagName).toBe('H1');
 });
 
+it('Should apply pixelify font', () => {
+  render(
+    <Typography pixelify data-testid={TYPOGRAPHY_TEST_ID}>
+      Text
+    </Typography>
+  );
+  expect(screen.getByTestId(TYPOGRAPHY_TEST_ID).classList.contains(styles.pixelify)).toBeTruthy();
+});
+
 it('Should forward tag-specific attributes', () => {
   render(
     <Typography as='a' data-testid={TYPOGRAPHY_TEST_ID} href='/home'>
