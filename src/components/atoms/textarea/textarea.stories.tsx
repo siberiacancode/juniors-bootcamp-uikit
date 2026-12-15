@@ -24,7 +24,7 @@ const meta = preview.meta({
 
 export const Playground = meta.story({});
 
-export const States = meta.story({
+export const Matrix = meta.story({
   parameters: {
     layout: 'padded'
   },

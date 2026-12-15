@@ -21,10 +21,16 @@ const meta = preview.meta({
 
 export const Playground = meta.story({});
 
-export const Vertical = meta.story({
+export const Matrix = meta.story({
+  parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ height: 80 }}>
-      <Separator orientation='vertical' />
+    <div style={{ display: 'grid', gap: 32, justifyItems: 'start' }}>
+      <div style={{ width: 240 }}>
+        <Separator orientation='horizontal' />
+      </div>
+      <div style={{ height: 80 }}>
+        <Separator orientation='vertical' />
+      </div>
     </div>
   )
 });

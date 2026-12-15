@@ -1,2 +1,21 @@
-extends:
-  - ./node_modules/@siberiacancode/lefthook/dist/lefthook.yml
+glob_matcher: doublestar
+
+assert_lefthook_installed: true
+
+commit-msg:
+  jobs:
+    - name: commit-msg
+      run: bash node_modules/@siberiacancode/lefthook/dist/hooks/commit-msg.sh {1}
+
+pre-commit:
+  jobs:
+    - name: unit-test
+      run: pnpm exec vitest run --no-coverage
+    - name: eslint
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    - name: vp-fmt
+      glob: '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,md,yml,yaml,css,scss,html}'
+      run: pnpm exec vp fmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true

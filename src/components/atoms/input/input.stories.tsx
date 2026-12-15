@@ -24,7 +24,7 @@ const meta = preview.meta({
     'aria-invalid': {
       control: 'boolean'
     },
-    asChild: {
+    render: {
       table: { disable: true }
     }
   }

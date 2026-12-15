@@ -31,7 +31,7 @@ export const Playground = meta.story({
       </InputGroupAddon>
       <InputGroupInput aria-label='Search' placeholder='Text' />
       <InputGroupAddon align='inline-end'>
-        <InputGroupButton aria-label='Clear' size='icon-xs'>
+        <InputGroupButton aria-label='Clear' size='sm'>
           <XIcon />
         </InputGroupButton>
       </InputGroupAddon>
@@ -65,7 +65,7 @@ export const Matrix = meta.story({
             </InputGroupAddon>
             <InputGroupInput aria-label={`${size} value`} defaultValue='Text' />
             <InputGroupAddon align='inline-end'>
-              <InputGroupButton aria-label='Clear' size='icon-xs'>
+              <InputGroupButton aria-label='Clear' size='sm'>
                 <XIcon />
               </InputGroupButton>
             </InputGroupAddon>
@@ -76,7 +76,7 @@ export const Matrix = meta.story({
             </InputGroupAddon>
             <InputGroupInput aria-invalid aria-label={`${size} error`} defaultValue='Text' />
             <InputGroupAddon align='inline-end'>
-              <InputGroupButton aria-label='Clear' size='icon-xs'>
+              <InputGroupButton aria-label='Clear' size='sm'>
                 <XIcon />
               </InputGroupButton>
             </InputGroupAddon>
@@ -87,17 +87,12 @@ export const Matrix = meta.story({
             </InputGroupAddon>
             <InputGroupInput disabled aria-label={`${size} disabled`} placeholder='Text' />
           </InputGroup>
+          <InputGroup size={size}>
+            <InputGroupAddon align='block-start'>Message</InputGroupAddon>
+            <InputGroupTextarea aria-label={`${size} message`} placeholder='Message' />
+          </InputGroup>
         </div>
       ))}
     </div>
-  )
-});
-
-export const WithTextarea = meta.story({
-  render: () => (
-    <InputGroup style={{ maxWidth: 420 }}>
-      <InputGroupAddon align='block-start'>Message</InputGroupAddon>
-      <InputGroupTextarea aria-label='Message' placeholder='Message' />
-    </InputGroup>
   )
 });

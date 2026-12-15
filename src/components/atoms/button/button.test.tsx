@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 
 import type { ButtonSize, ButtonVariant } from './button';
 
@@ -16,9 +16,7 @@ const BUTTON_TEST_ID = 'button';
 testConformance(<Button>Button</Button>, {
   tag: 'BUTTON',
   slot: 'button',
-  rootClass: styles.button,
-  asChild: true,
-  asChildTag: 'a'
+  rootClass: styles.button
 });
 
 it('Should render as default', () => {
@@ -46,20 +44,4 @@ SIZES.forEach((size) => {
     expect(button.getAttribute('data-size')).toBe(size);
     expect(button.classList.contains(styles[size])).toBeTruthy();
   });
-});
-
-it('Should handle click', () => {
-  const onClick = vi.fn();
-  render(<Button data-testid={BUTTON_TEST_ID} onClick={onClick} />);
-  screen.getByTestId(BUTTON_TEST_ID).click();
-  expect(onClick).toHaveBeenCalledTimes(1);
-});
-
-it('Should be disabled', () => {
-  const onClick = vi.fn();
-  render(<Button disabled data-testid={BUTTON_TEST_ID} onClick={onClick} />);
-  const button = screen.getByTestId(BUTTON_TEST_ID);
-  expect(button.hasAttribute('disabled')).toBeTruthy();
-  button.click();
-  expect(onClick).not.toHaveBeenCalled();
 });

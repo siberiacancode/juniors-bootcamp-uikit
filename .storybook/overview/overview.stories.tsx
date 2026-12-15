@@ -1,349 +1,492 @@
+import { useBoolean, useCopy, useDisclosure, useToggle } from '@siberiacancode/reactuse';
 import {
-  ArrowRightIcon,
-  BellIcon,
-  CreditCardIcon,
-  SearchIcon,
-  SparklesIcon,
-  XIcon
+  AlignLeft,
+  AlignRight,
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Copy,
+  Ellipsis,
+  FolderPlus,
+  Plus,
+  Search,
+  X
 } from 'lucide-react';
+import { useState } from 'react';
 
 import {
-  Breadcrumb,
-  BreadcrumbEllipsis,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator
-} from '../../src/components/atoms/breadcrumb/breadcrumb';
-import { Button } from '../../src/components/atoms/button/button';
-import { Chip } from '../../src/components/atoms/chip/chip';
-import { Empty, EmptyDescription, EmptyTitle } from '../../src/components/atoms/empty/empty';
-import { IconButton } from '../../src/components/atoms/icon-button/icon-button';
-import { NewPaymentCard } from '../../src/components/atoms/new-payment-card/new-payment-card';
-import { SavedPaymentCard } from '../../src/components/atoms/saved-payment-card/saved-payment-card';
-import { Textarea } from '../../src/components/atoms/textarea/textarea';
-import { Typography } from '../../src/components/atoms/typography/typography';
-import { TextInput } from '../../src/components/body/text-input/text-input';
-import { ThemeToggle } from '../../src/components/body/theme-toggle/theme-toggle';
-import { ChipGroup, ChipGroupItem } from '../../src/components/molecules/chip-group/chip-group';
-import { Field, FieldDescription, FieldLabel } from '../../src/components/molecules/field/field';
-import { GiantButton } from '../../src/components/molecules/giant-button/giant-button';
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  Button,
+  Chip,
+  Empty,
+  EmptyTitle,
+  IconButton,
+  Input,
+  Textarea,
+  Typography
+} from '../../src/components/atoms';
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupTextarea
-} from '../../src/components/molecules/input-group/input-group';
-import { ThemeProvider, useTheme } from '../../src/theme';
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '../../src/components/molecules';
+import { ThemeProvider } from '../../src/theme';
 import preview from '../preview';
 
 import styles from './overview.module.css';
 
-const OverviewThemeSwitcher = () => {
-  const { value, set } = useTheme();
-  return <ThemeToggle aria-label='Theme' value={value} onValueChange={set} />;
+const SORT_OPTIONS = ['Сначала новые', 'Популярные', 'По алфавиту'];
+const TASKS = ['Пиццерия', 'Кинотеатр'];
+const STACK = ['React', 'TypeScript', 'Next.js', 'Vue', 'Node.js', 'Go', 'Python'];
+const COMMANDS = ['pnpm add', 'npm install', 'yarn add'];
+const SECTIONS = ['Требования', 'Бэкенд API', 'Макет в Figma'];
+
+const focusProject = () => document.getElementById('repository')?.focus();
+
+const CopyButton = ({
+  text,
+  author = false,
+  large = false
+}: {
+  text: string;
+  author?: boolean;
+  large?: boolean;
+}) => {
+  const clipboard = useCopy();
+  const [failed, setFailed] = useBoolean();
+  const copied = clipboard.copied && clipboard.value === text;
+  const status = failed ? 'Не удалось скопировать' : copied ? 'Скопировано' : 'Копировать';
+  const Icon = failed ? X : copied ? Check : author ? Ellipsis : Copy;
+
+  const copy = async () => {
+    setFailed(false);
+    try {
+      await clipboard.copy(text);
+    } catch {
+      setFailed(true);
+    }
+  };
+
+  return (
+    <IconButton
+      aria-label={status}
+      shape='round'
+      size={large ? 'md' : 'sm'}
+      title={status}
+      variant={author ? 'ghost' : 'secondary'}
+      onBlur={() => setFailed(false)}
+      onClick={copy}
+    >
+      <Icon />
+    </IconButton>
+  );
+};
+
+const ExampleSelect = ({
+  options,
+  label,
+  small = false
+}: {
+  options: string[];
+  label: string;
+  small?: boolean;
+}) => (
+  <Select defaultValue={options[0]}>
+    <SelectTrigger aria-label={label} size={small ? 'sm' : 'md'}>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      {options.map((option) => (
+        <SelectItem key={option} value={option}>
+          {option}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+);
+
+const Controls = () => {
+  const [revision, setRevision] = useState(0);
+  const [message, setMessage] = useState('');
+  return (
+    <section key={revision} className={styles.card}>
+      <div className={styles.row}>
+        {(['primary', 'secondary', 'outline'] as const).map((variant) => (
+          <Button
+            key={variant}
+            render={
+              <a
+                href={`./?path=/story/components-atoms-button--${variant === 'primary' ? 'playground' : 'matrix'}`}
+                target='_top'
+              />
+            }
+            nativeButton={false}
+            size='sm'
+            variant={variant}
+          >
+            {variant === 'primary' ? (
+              <>
+                Button <ArrowRight />
+              </>
+            ) : variant === 'secondary' ? (
+              'Secondary'
+            ) : (
+              'Outline'
+            )}
+          </Button>
+        ))}
+      </div>
+      <Input aria-label='Ник' placeholder='Ник' />
+      <Textarea
+        aria-label='Сообщение'
+        placeholder='Сообщение'
+        value={message}
+        onChange={(event) => setMessage(event.target.value)}
+      />
+      <div className={styles.row}>
+        <Chip defaultPressed icon={null} size='sm' variant='primary'>
+          React
+        </Chip>
+        <Chip icon={null} size='sm' variant='primary'>
+          Vue
+        </Chip>
+        <Chip defaultPressed icon={null} size='sm' variant='accent'>
+          Новое
+        </Chip>
+        <span className={styles.spacer} />
+        <CopyButton text={message} />
+        <IconButton aria-label='Добавить проект' shape='round' size='sm' onClick={focusProject}>
+          <Plus />
+        </IconButton>
+      </div>
+      <div className={styles.row}>
+        <ExampleSelect small label='Сортировка' options={SORT_OPTIONS} />
+        <Button
+          size='sm'
+          variant='ghost'
+          onClick={() => {
+            setRevision(revision + 1);
+            setMessage('');
+          }}
+        >
+          Сбросить
+        </Button>
+      </div>
+    </section>
+  );
+};
+
+const Authors = () => (
+  <section className={styles.card}>
+    <h2>Авторы</h2>
+    <p>Кто собрал задание «Пиццерия»</p>
+    {['debabin', 'masha_k'].map((name, index) => (
+      <div key={name} className={styles.author}>
+        <Avatar className={index ? styles.yellow : undefined}>
+          <AvatarFallback>{index ? 'МК' : 'ДС'}</AvatarFallback>
+          {!index && <AvatarBadge />}
+        </Avatar>
+        <div>
+          <b>{name}</b>
+          <small>{index ? 'Макет в Figma' : 'Бэкенд API'}</small>
+        </div>
+        <span className={styles.spacer} />
+        <CopyButton author text={name} />
+      </div>
+    ))}
+    <div className={styles.author}>
+      <AvatarGroup>
+        {['ИВ', 'АГ', '+8'].map((initials) => (
+          <Avatar key={initials} className={initials === 'АГ' ? styles.yellow : undefined}>
+            <AvatarFallback>{initials}</AvatarFallback>
+          </Avatar>
+        ))}
+      </AvatarGroup>
+      <small>решают сейчас</small>
+    </div>
+  </section>
+);
+
+const Project = () => {
+  const [submitted, setSubmitted] = useBoolean();
+  return (
+    <form
+      className={styles.card}
+      onChange={() => setSubmitted(false)}
+      onReset={() => setSubmitted(false)}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(true);
+      }}
+    >
+      <h2>Отправить решение</h2>
+      <p>Ссылка попадёт в галерею проектов</p>
+      <div className={styles.field}>
+        Задание
+        <ExampleSelect label='Задание' options={TASKS} />
+      </div>
+      <label className={styles.field}>
+        Репозиторий
+        <Input required defaultValue='github.com/ivan/pizza' id='repository' />
+      </label>
+      <label className={styles.field}>
+        Комментарий
+        <Textarea placeholder='Что получилось, что нет' />
+      </label>
+      <div className={styles.actions}>
+        <Button type='submit'>{submitted ? 'Готово (демо)' : 'Отправить'}</Button>
+        <Button type='reset' variant='outline'>
+          Отмена
+        </Button>
+      </div>
+    </form>
+  );
+};
+
+const Stack = () => {
+  const [selected, setSelected] = useState(STACK.slice(0, 2));
+  return (
+    <section className={styles.card}>
+      <div className={styles.between}>
+        <h2>Стек</h2>
+        <Button size='sm' variant='ghost' onClick={() => setSelected([])}>
+          Сбросить
+        </Button>
+      </div>
+      <p>
+        {
+          [
+            'Найдено 36 заданий',
+            'Найдено 24 задания',
+            'Найдено 12 заданий',
+            'Найдено 8 заданий',
+            'Найдено 6 заданий',
+            'Найдено 3 задания',
+            'Найдено 2 задания'
+          ][selected.length]
+        }
+      </p>
+      <div className={styles.tags}>
+        {STACK.map((tag) => (
+          <Chip
+            key={tag}
+            disabled={tag === 'Python'}
+            icon={<Check />}
+            pressed={selected.includes(tag)}
+            size='sm'
+            variant='primary'
+            onPressedChange={(pressed) =>
+              setSelected(pressed ? [...selected, tag] : selected.filter((item) => item !== tag))
+            }
+          >
+            {tag}
+          </Chip>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+const Sorting = () => {
+  const menu = useDisclosure(true);
+  const [sort, setSort] = useState(SORT_OPTIONS[0]);
+  return (
+    <section className={styles.card}>
+      <h2>Сортировка</h2>
+      <div className={styles.sort}>
+        <button aria-expanded={menu.opened} onClick={() => menu.toggle()}>
+          {sort}
+          <ChevronDown size={14} />
+        </button>
+        {menu.opened && (
+          <div className={styles.menu}>
+            <small>Порядок</small>
+            {SORT_OPTIONS.map((option) => (
+              <button
+                key={option}
+                aria-pressed={option === sort}
+                onClick={() => {
+                  setSort(option);
+                  menu.close();
+                }}
+              >
+                {option}
+                {option === sort && <Check size={16} />}
+              </button>
+            ))}
+            <hr />
+            <button disabled>По сложности</button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+const Installation = () => {
+  const [command, setCommand] = useState(COMMANDS[0]);
+  const text = `${command} @siberiacancode/uikit`;
+  return (
+    <section className={styles.card} id='install'>
+      <h2>Установка</h2>
+      <p>Один пакет и base.css</p>
+      <div className={styles.tags}>
+        {COMMANDS.map((item) => (
+          <Chip
+            key={item}
+            icon={null}
+            pressed={command === item}
+            size='sm'
+            variant='primary'
+            onPressedChange={() => setCommand(item)}
+          >
+            {item.split(' ')[0]}
+          </Chip>
+        ))}
+      </div>
+      <code>$ {text}</code>
+      <div className={styles.between}>
+        <small>React 19 · CSS Modules</small>
+        <CopyButton text={text} />
+      </div>
+    </section>
+  );
+};
+
+const DrawerPreview = () => {
+  const [section, toggleSection] = useToggle([SECTIONS[1], SECTIONS[2], SECTIONS[0]]);
+  const page = SECTIONS.indexOf(section);
+  return (
+    <section className={styles.drawer}>
+      <h2>Drawer</h2>
+      <p>Оглавление в мобилке</p>
+      <div className={styles.sheet}>
+        <small>На этой странице</small>
+        {SECTIONS.map((item) => (
+          <button key={item} aria-current={section === item} onClick={() => toggleSection(item)}>
+            {item}
+          </button>
+        ))}
+        <div className={styles.row}>
+          <Button
+            disabled={!page}
+            variant='secondary'
+            onClick={() => toggleSection(SECTIONS[page - 1])}
+          >
+            <ArrowLeft />
+            Назад
+          </Button>
+          <Button
+            disabled={page === SECTIONS.length - 1}
+            variant='secondary'
+            onClick={() => toggleSection()}
+          >
+            Далее
+            <ArrowRight />
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 const OverviewShowcase = () => (
-  <main className={styles.overview}>
-    <header className={styles.header}>
-      <div className={styles.header_content}>
-        <div className={styles.header_text}>
-          <img alt='Juniors Bootcamp' className={styles.logo} src='brand/dark-logo-full.png' />
-          <img
-            alt='Juniors Bootcamp'
-            className={styles.logo_dark}
-            src='brand/light-logo-full.png'
-          />
-          <Typography className={styles.muted} variant='body-sm'>
-            Build your path. Learn by doing.
-          </Typography>
-        </div>
-
-        <OverviewThemeSwitcher />
+  <main className={styles.overview} lang='ru'>
+    <header className={styles.hero}>
+      <Button size='sm' variant='secondary' onClick={focusProject}>
+        🧩 Кит для заданий <ArrowRight />
+      </Button>
+      <h1>Компоненты juniorsbootcamp</h1>
+      <p>
+        Собирай задания из тех же кнопок, полей и селектов, что и сайт. Подключил пакет — и твоя
+        пиццерия или кинотеатр выглядят как juniorsbootcamp.
+      </p>
+      <div className={styles.row}>
+        <Button onClick={() => document.getElementById('install')?.scrollIntoView()}>
+          Начать <ArrowRight />
+        </Button>
+        <Button
+          variant='secondary'
+          onClick={() => document.getElementById('components')?.scrollIntoView()}
+        >
+          Все компоненты
+        </Button>
       </div>
     </header>
-
-    <div className={styles.grid}>
+    <div className={styles.grid} id='components'>
       <div className={styles.column}>
-        <section className={styles.tile}>
-          <div className={styles.tile_header}>
-            <div className={styles.tile_heading}>
-              <Typography as='h2' variant='title-md'>
-                Complete your profile
-              </Typography>
-              <Typography className={styles.muted} variant='body-sm'>
-                Tell us a little about yourself before you start.
-              </Typography>
-            </div>
-
-            <IconButton aria-label='Close' shape='round' variant='ghost'>
-              <XIcon />
-            </IconButton>
+        <Controls />
+        <Authors />
+        <div className={styles.card}>
+          <div className={styles.crumbs}>
+            Задания
+            <ChevronRight />
+            Пиццерия
+            <ChevronRight />
+            <span>Бэкенд API</span>
           </div>
-
-          <div className={styles.fields_column}>
-            <TextInput
-              asterisk
-              defaultValue='Dmitry'
-              id='overview-name'
-              label='Display name'
-              placeholder='Your name'
-            />
-
-            <TextInput
-              asterisk
-              defaultValue='hello'
-              error='Enter a valid email address.'
-              id='overview-email'
-              label='Email'
-            />
-          </div>
-
-          <div className={styles.footer_actions}>
-            <Button variant='ghost'>Skip</Button>
-            <Button>
-              Continue
-              <ArrowRightIcon />
+        </div>
+      </div>
+      <div className={styles.column}>
+        <Project />
+        <Stack />
+      </div>
+      <div className={styles.column}>
+        <section className={styles.card}>
+          <Empty>
+            <span className={styles.folder}>
+              <FolderPlus size={20} />
+            </span>
+            <EmptyTitle>Пока пусто</EmptyTitle>
+            <p>Добавь первый проект — он появится в профиле</p>
+            <Button onClick={focusProject}>
+              <Plus />
+              Добавить проект
             </Button>
-          </div>
-        </section>
-
-        <section className={styles.tile}>
-          <div className={styles.tile_heading}>
-            <Typography as='h2' variant='title-md'>
-              Share your feedback
-            </Typography>
-            <Typography className={styles.muted} variant='body-sm'>
-              Help us make the bootcamp better.
-            </Typography>
-          </div>
-
-          <Field>
-            <FieldLabel htmlFor='overview-comment'>What can we improve?</FieldLabel>
-            <Textarea id='overview-comment' placeholder='Tell us about your experience...' />
-            <FieldDescription>Your feedback goes directly to the team.</FieldDescription>
-          </Field>
-
-          <Button variant='outline'>Send feedback</Button>
-        </section>
-
-        <section className={styles.tile}>
-          <div className={styles.tile_header}>
-            <div className={styles.tile_heading}>
-              <Typography as='h2' variant='title-md'>
-                Preferences
-              </Typography>
-              <Typography className={styles.muted} variant='body-sm'>
-                Customize your learning experience.
-              </Typography>
-            </div>
-
-            <IconButton aria-label='Notifications' shape='round' variant='ghost'>
-              <BellIcon />
-            </IconButton>
-          </div>
-
-          <div className={styles.preference_row}>
-            <div className={styles.preference_text}>
-              <Typography variant='body-sm'>Interface theme</Typography>
-              <Typography className={styles.muted} variant='caption'>
-                Choose how the platform looks.
-              </Typography>
-            </div>
-
-            <OverviewThemeSwitcher />
-          </div>
-
-          <div className={styles.section}>
-            <Typography variant='body-sm'>Learning topics</Typography>
-            <div className={styles.chips}>
-              <Chip defaultPressed>Frontend</Chip>
-              <Chip>Testing</Chip>
-              <Chip>Architecture</Chip>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <div className={styles.column}>
-        <section className={styles.tile}>
-          <div className={styles.tile_heading}>
-            <Typography as='h2' variant='title-md'>
-              Find your next course
-            </Typography>
-            <Typography className={styles.muted} variant='body-sm'>
-              Explore topics and start learning.
-            </Typography>
-          </div>
-
-          <Field>
-            <InputGroup>
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-              <InputGroupInput id='overview-search' placeholder='Search courses...' />
-            </InputGroup>
-          </Field>
-
-          <div className={styles.section}>
-            <Typography className={styles.muted} variant='caption'>
-              Popular topics
-            </Typography>
-            <div className={styles.chips}>
-              <Chip defaultPressed variant='accent'>
-                React
-              </Chip>
-              <Chip variant='primary'>TypeScript</Chip>
-              <Chip>CSS</Chip>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.tile}>
-          <div className={styles.tile_header}>
-            <div className={styles.tile_heading}>
-              <Typography as='h2' variant='title-md'>
-                Payment method
-              </Typography>
-              <Typography className={styles.muted} variant='body-sm'>
-                Choose how you want to pay.
-              </Typography>
-            </div>
-
-            <CreditCardIcon className={styles.header_icon} />
-          </div>
-
-          <div className={styles.payment_cards}>
-            <SavedPaymentCard selected aria-label='Saved payment card' />
-            <NewPaymentCard aria-label='Add payment card'>New card</NewPaymentCard>
-          </div>
-
-          <Button>Continue to payment</Button>
-        </section>
-
-        <section className={styles.tile}>
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbSeparator direction='left' />
-              <BreadcrumbItem>
-                <BreadcrumbLink href='#'>Bootcamp</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbEllipsis />
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href='#'>React</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbSeparator current direction='left' />
-              <BreadcrumbItem>
-                <BreadcrumbPage>Hooks</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-
-          <div className={styles.lesson_content}>
-            <Typography className={styles.muted} variant='caption'>
-              CURRENT LESSON
-            </Typography>
-            <Typography variant='heading-md'>Building reusable hooks</Typography>
-            <Typography className={styles.text} variant='body-sm'>
-              Learn how to separate behavior from UI and create hooks that stay predictable as your
-              application grows.
-            </Typography>
-          </div>
-
-          <Typography as='a' href='#' variant='link'>
-            Continue lesson
-          </Typography>
-        </section>
-      </div>
-
-      <div className={styles.column}>
-        <section className={styles.tile}>
-          <div className={styles.tile_heading}>
-            <Typography as='h2' variant='title-md'>
-              Your experience
-            </Typography>
-            <Typography className={styles.muted} variant='body-sm'>
-              We'll use this to personalize your assignments.
-            </Typography>
-          </div>
-
-          <ChipGroup defaultValue='middle' type='single'>
-            <ChipGroupItem value='junior'>Junior</ChipGroupItem>
-            <ChipGroupItem value='middle'>Middle</ChipGroupItem>
-            <ChipGroupItem value='senior'>Senior</ChipGroupItem>
-          </ChipGroup>
-
-          <Button>Save level</Button>
-        </section>
-
-        <section className={styles.tile}>
-          <div className={styles.tile_heading}>
-            <Typography as='h2' variant='title-md'>
-              Quick note
-            </Typography>
-            <Typography className={styles.muted} variant='body-sm'>
-              Save something for later.
-            </Typography>
-          </div>
-
-          <Field>
-            <InputGroup>
-              <InputGroupAddon align='block-start'>Note</InputGroupAddon>
-              <InputGroupTextarea id='overview-note' placeholder='Write a quick note...' />
-            </InputGroup>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor='overview-tag'>Tag</FieldLabel>
-            <InputGroup>
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-              <InputGroupInput defaultValue='React' id='overview-tag' />
-              <InputGroupAddon align='inline-end'>
-                <InputGroupButton aria-label='Clear tag' size='icon-xs'>
-                  <XIcon />
-                </InputGroupButton>
-              </InputGroupAddon>
-            </InputGroup>
-          </Field>
-        </section>
-
-        <section className={styles.tile}>
-          <Empty className={styles.empty_preview}>
-            <CreditCardIcon aria-hidden='true' className={styles.empty_icon} />
-            <EmptyTitle>No saved cards yet</EmptyTitle>
-            <EmptyDescription>Add a payment method to make your first purchase.</EmptyDescription>
-            <Button variant='outline'>Add payment method</Button>
           </Empty>
         </section>
-
-        <section className={`${styles.tile} ${styles.cta}`}>
-          <div className={styles.cta_content}>
-            <Typography className={styles.muted} variant='caption'>
-              READY WHEN YOU ARE
-            </Typography>
-            <Typography variant='title-md'>Start your first assignment</Typography>
-            <Typography className={styles.text} variant='body-sm'>
-              Everything is set up. Pick a task and start building.
-            </Typography>
-          </div>
-
-          <div className={styles.giant_button_slot}>
-            <GiantButton>
-              Start learning
-              <SparklesIcon />
-            </GiantButton>
+        <Sorting />
+        <section className={styles.card}>
+          <small>Typography</small>
+          <strong className={styles.aa}>Aa</strong>
+          <Typography variant='title-md'>title-md</Typography>
+          <p>body-sm — описания и подписи под заголовками</p>
+        </section>
+      </div>
+      <div className={styles.column}>
+        <Installation />
+        <section className={styles.card}>
+          <h2>IconButton</h2>
+          <div className={styles.icons}>
+            <IconButton aria-label='Добавить' shape='round' onClick={focusProject}>
+              <Plus />
+            </IconButton>
+            <CopyButton large text='@siberiacancode/uikit' />
+            <IconButton asChild aria-label='По левому краю' shape='round' variant='outline'>
+              <a href='./?path=/story/components-atoms-icon-button--playground' target='_top'>
+                <AlignLeft />
+              </a>
+            </IconButton>
+            <IconButton asChild aria-label='Поиск' variant='ghost'>
+              <a href='./?path=/story/components-atoms-icon-button--playground' target='_top'>
+                <Search />
+              </a>
+            </IconButton>
+            <IconButton asChild aria-label='По правому краю' variant='secondary'>
+              <a href='./?path=/story/components-atoms-icon-button--playground' target='_top'>
+                <AlignRight />
+              </a>
+            </IconButton>
           </div>
         </section>
+        <DrawerPreview />
       </div>
     </div>
   </main>
@@ -364,6 +507,7 @@ const meta = preview.meta({
     },
     layout: 'fullscreen',
     options: {
+      showPanel: false,
       showToolbar: false
     }
   }

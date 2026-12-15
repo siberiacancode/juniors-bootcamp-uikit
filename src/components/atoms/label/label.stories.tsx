@@ -21,13 +21,17 @@ const meta = preview.meta({
 
 export const Playground = meta.story({});
 
-export const WithInput = meta.story({
+export const Matrix = meta.story({
+  parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ display: 'grid', gap: 8, maxWidth: 302 }}>
-      <Label asterisk htmlFor='overview-email'>
-        Email
-      </Label>
-      <Input id='overview-email' placeholder='hello@bootcamp.dev' />
+    <div style={{ display: 'grid', gap: 32, justifyItems: 'start' }}>
+      <Label>Optional</Label>
+      <div style={{ display: 'grid', gap: 8, maxWidth: 302 }}>
+        <Label asterisk htmlFor='overview-email'>
+          Email
+        </Label>
+        <Input id='overview-email' placeholder='hello@bootcamp.dev' />
+      </div>
     </div>
   )
 });

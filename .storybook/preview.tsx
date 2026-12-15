@@ -27,6 +27,7 @@ export default definePreview({
     )
   ],
   parameters: {
+    options: { storySort: { order: ['Overview', 'Components'] } },
     docs: {
       theme: getStorybookTheme()
     }

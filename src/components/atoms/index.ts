@@ -2,6 +2,7 @@ export * from './avatar/avatar';
 export * from './breadcrumb/breadcrumb';
 export * from './button/button';
 export * from './chip/chip';
+export * from './combobox/combobox';
 export * from './empty/empty';
 export * from './icon-button/icon-button';
 export * from './input/input';

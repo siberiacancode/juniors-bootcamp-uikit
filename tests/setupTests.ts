@@ -8,6 +8,5 @@ import '@testing-library/jest-dom/vitest';
 expect.extend(matchers);
 
 declare module 'vitest' {
-  export interface Assertion extends AxeMatchers {}
-  export interface AsymmetricMatchersContaining extends AxeMatchers {}
+  export interface Matchers extends AxeMatchers {}
 }

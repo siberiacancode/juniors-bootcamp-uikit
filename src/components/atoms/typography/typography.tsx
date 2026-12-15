@@ -24,7 +24,8 @@ export const typographyVariants = cva(styles.typography, {
       'body-sm': styles['body-sm'],
 
       link: styles.link,
-      caption: styles.caption
+      caption: styles.caption,
+      'caption-sm': styles['caption-sm']
     },
 
     pixelify: {
@@ -45,6 +46,7 @@ export type TypographyVariant =
   | 'body-lg'
   | 'body-md'
   | 'body-sm'
+  | 'caption-sm'
   | 'caption'
   | 'display'
   | 'heading-2xl'

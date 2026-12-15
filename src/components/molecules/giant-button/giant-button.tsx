@@ -8,9 +8,8 @@ import styles from './giant-button.module.css';
 
 export type GiantButtonProps = Omit<ButtonProps, 'size'>;
 
-export const GiantButton = ({ className, asChild = false, ...props }: GiantButtonProps) => (
+export const GiantButton = ({ className, ...props }: GiantButtonProps) => (
   <Button
-    asChild={asChild}
     className={cn(styles.giant_button, className)}
     data-slot='giant-button'
     size='lg'

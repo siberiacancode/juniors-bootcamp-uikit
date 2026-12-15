@@ -25,141 +25,76 @@ export const Playground = meta.story({
   )
 });
 
-export const WithImage = meta.story({
-  render: () => (
-    <Avatar>
-      <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-      <AvatarFallback>DB</AvatarFallback>
-    </Avatar>
-  )
-});
+const SIZES = [24, 32, 48];
+const GROUPS = [
+  { label: 'Default' },
+  { label: 'With count', count: '+5' },
+  { label: 'Spacing −4', spacing: -4 },
+  { label: 'Spacing −16', spacing: -16 }
+];
 
-export const WithFallback = meta.story({
+export const Matrix = meta.story({
+  parameters: { layout: 'padded' },
   render: () => (
-    <Avatar>
-      <AvatarImage alt='Битая ссылка' src={BROKEN_AVATAR_SRC} />
-      <AvatarFallback>DB</AvatarFallback>
-    </Avatar>
-  )
-});
-
-export const FallbackOnly = meta.story({
-  render: () => (
-    <Avatar>
-      <AvatarFallback>DB</AvatarFallback>
-    </Avatar>
-  )
-});
-
-export const DelayedFallback = meta.story({
-  render: () => (
-    <Avatar>
-      <AvatarImage alt='Битая ссылка' src={BROKEN_AVATAR_SRC} />
-      <AvatarFallback delay={600}>DB</AvatarFallback>
-    </Avatar>
-  )
-});
-
-export const WithBadge = meta.story({
-  render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-      <Avatar>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback>DB</AvatarFallback>
-        <AvatarBadge aria-label='В сети' role='img' />
-      </Avatar>
-      <Avatar>
-        <AvatarFallback>AP</AvatarFallback>
-        <AvatarBadge
-          aria-label='Не беспокоить'
-          placement='top-right'
-          role='img'
-          style={{ background: 'var(--color-red-500)' }}
-        />
-      </Avatar>
-    </div>
-  )
-});
-
-export const Sizes = meta.story({
-  render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-      <Avatar style={{ width: 24, height: 24 }}>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback style={{ fontSize: 11 }}>DB</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback>DB</AvatarFallback>
-      </Avatar>
-      <Avatar style={{ width: 48, height: 48 }}>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback style={{ fontSize: 18 }}>DB</AvatarFallback>
-      </Avatar>
-    </div>
-  )
-});
-
-export const Group = meta.story({
-  render: () => (
-    <AvatarGroup>
-      <Avatar>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback>DB</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarFallback>AP</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarFallback>MC</AvatarFallback>
-      </Avatar>
-    </AvatarGroup>
-  )
-});
-
-export const GroupWithCount = meta.story({
-  render: () => (
-    <AvatarGroup>
-      <Avatar>
-        <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
-        <AvatarFallback>DB</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarFallback>AP</AvatarFallback>
-      </Avatar>
-      <Avatar>
-        <AvatarFallback>MC</AvatarFallback>
-      </Avatar>
-      <AvatarGroupCount>+5</AvatarGroupCount>
-    </AvatarGroup>
-  )
-});
-
-export const GroupSpacing = meta.story({
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <AvatarGroup spacing={-4}>
-        <Avatar>
-          <AvatarFallback>DB</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>AP</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>MC</AvatarFallback>
-        </Avatar>
-      </AvatarGroup>
-      <AvatarGroup spacing={-16}>
-        <Avatar>
-          <AvatarFallback>DB</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>AP</AvatarFallback>
-        </Avatar>
-        <Avatar>
-          <AvatarFallback>MC</AvatarFallback>
-        </Avatar>
-      </AvatarGroup>
+    <div style={{ display: 'grid', gap: 24 }}>
+      {SIZES.map((size) => (
+        <div
+          key={size}
+          style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}
+        >
+          <small>{size}px</small>
+          {['Image', 'Broken image', 'Fallback', 'Delayed fallback', 'Online', 'Busy'].map(
+            (state) => (
+              <div
+                key={state}
+                style={{ display: 'grid', gap: 8, justifyItems: 'center', width: 112 }}
+              >
+                <small>{state}</small>
+                <Avatar style={{ width: size, height: size, fontSize: size * 0.4 }}>
+                  {(state === 'Image' || state === 'Online') && (
+                    <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
+                  )}
+                  {(state === 'Broken image' || state === 'Delayed fallback') && (
+                    <AvatarImage alt='Битая ссылка' src={BROKEN_AVATAR_SRC} />
+                  )}
+                  <AvatarFallback delay={state === 'Delayed fallback' ? 600 : undefined}>
+                    DB
+                  </AvatarFallback>
+                  {state === 'Online' && <AvatarBadge aria-label='В сети' role='img' />}
+                  {state === 'Busy' && (
+                    <AvatarBadge
+                      aria-label='Не беспокоить'
+                      placement='top-right'
+                      role='img'
+                      style={{ background: 'var(--color-red-500)' }}
+                    />
+                  )}
+                </Avatar>
+              </div>
+            )
+          )}
+        </div>
+      ))}
+      <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
+        {GROUPS.map((group) => (
+          <div key={group.label} style={{ display: 'grid', gap: 8 }}>
+            <small>{group.label}</small>
+            <AvatarGroup spacing={group.spacing}>
+              <Avatar>
+                <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
+                <AvatarFallback>DB</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarFallback>AP</AvatarFallback>
+              </Avatar>
+              <Avatar>
+                <AvatarFallback>MC</AvatarFallback>
+              </Avatar>
+              {group.count && <AvatarGroupCount>{group.count}</AvatarGroupCount>}
+            </AvatarGroup>
+          </div>
+        ))}
+      </div>
     </div>
   )
 });

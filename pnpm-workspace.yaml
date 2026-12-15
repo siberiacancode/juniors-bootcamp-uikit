@@ -1,9 +1,13 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - '@siberiacancode/reactuse'
+  - vite@8.4.4
+publicHoistPattern:
+  - eslint
+  - oxfmt
+  - vitest
+  - lefthook
+shellEmulator: true
 allowBuilds:
   esbuild: true
   lefthook: true
-minimumReleaseAgeExclude:
-  - '@siberiacancode/reactuse'
-publicHoistPattern:
-  - eslint
-  - prettier
-  - lefthook

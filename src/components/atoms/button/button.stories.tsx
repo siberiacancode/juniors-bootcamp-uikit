@@ -1,3 +1,5 @@
+import { ArrowRightIcon, CopyIcon } from 'lucide-react';
+
 import preview from '../../../../.storybook/preview';
 import { Button } from './button';
 
@@ -25,7 +27,7 @@ const meta = preview.meta({
     children: {
       control: 'text'
     },
-    asChild: {
+    render: {
       table: { disable: true }
     }
   }
@@ -58,6 +60,19 @@ export const Matrix = meta.story({
           ))}
         </div>
       ))}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+        <Button variant='outline'>
+          <CopyIcon />
+          Copy page
+        </Button>
+        <Button variant='secondary'>
+          Next
+          <ArrowRightIcon />
+        </Button>
+        <Button nativeButton={false} render={<a href='#catalog' />} variant='primary'>
+          Skills catalog
+        </Button>
+      </div>
     </div>
   )
 });

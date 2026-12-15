@@ -59,7 +59,7 @@ export const Playground = meta.story({
   )
 });
 
-export const Form = meta.story({
+export const Matrix = meta.story({
   parameters: {
     layout: 'padded'
   },
@@ -83,6 +83,10 @@ export const Form = meta.story({
         <Field>
           <FieldLabel htmlFor='profile-about'>О себе</FieldLabel>
           <Textarea id='profile-about' placeholder='Пара строк о проекте' />
+        </Field>
+        <Field disabled orientation='responsive'>
+          <FieldLabel htmlFor='profile-login'>Логин</FieldLabel>
+          <Input disabled defaultValue='anna' id='profile-login' />
         </Field>
         <FieldSeparator>или</FieldSeparator>
         <Field orientation='horizontal'>

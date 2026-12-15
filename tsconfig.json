@@ -2,11 +2,11 @@
   "extends": "@siberiacancode/tsconfig/tsconfig.react.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "allowArbitraryExtensions": true,
-    "types": ["vite/client", "@testing-library/jest-dom", "node"],
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "types": ["vite/client", "@testing-library/jest-dom", "node"],
+    "allowArbitraryExtensions": true
   },
   "include": ["src", ".storybook", "tests", "vite.config.ts"],
   "exclude": ["node_modules", "dist"]

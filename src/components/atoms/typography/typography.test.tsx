@@ -20,6 +20,7 @@ const VARIANTS: TypographyVariant[] = [
   'body-md',
   'body-sm',
   'caption',
+  'caption-sm',
   'link'
 ];
 

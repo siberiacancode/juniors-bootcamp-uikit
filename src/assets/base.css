@@ -155,7 +155,7 @@
 
   /* Secondary */
   --secondary: var(--color-neutral-100);
-  --secondary-hover: var(--color-neutral-200);
+  --secondary-hover: var(--color-neutral-300);
   --secondary-foreground: var(--color-neutral-900);
 
   /* Outline / ghost / muted */
@@ -197,6 +197,17 @@
 
   --ring: var(--color-neutral-400);
   --ring-error: var(--color-red-300);
+
+  /* Input (used by Input / Select) */
+  --input-background: var(--color-neutral-50);
+  --input-border-focus: var(--color-neutral-700);
+  --input-placeholder: var(--color-neutral-700);
+
+  /* Popover (Select / dropdowns) */
+  --popover: var(--color-neutral-50);
+  --popover-foreground: var(--color-neutral-900);
+  --popover-border: var(--color-neutral-300);
+  --popover-item-hover: var(--color-neutral-100);
 }
 :root.dark,
 :root[data-theme='dark'] {
@@ -258,4 +269,15 @@
 
   --ring: var(--color-neutral-500);
   --ring-error: var(--color-red-500);
+
+  /* Input (used by Input / Select) */
+  --input-background: var(--color-neutral-900);
+  --input-border-focus: var(--color-neutral-400);
+  --input-placeholder: var(--color-neutral-500);
+
+  /* Popover (Select / dropdowns) */
+  --popover: var(--color-neutral-800);
+  --popover-foreground: var(--color-neutral-50);
+  --popover-border: var(--color-neutral-700);
+  --popover-item-hover: var(--color-neutral-700);
 }

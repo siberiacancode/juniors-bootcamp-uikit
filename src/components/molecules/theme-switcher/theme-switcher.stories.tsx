@@ -28,22 +28,23 @@ export const Playground = meta.story({
   render: () => <ThemeSwitcherWithProvider />
 });
 
-export const InSurface = meta.story({
-  parameters: {
-    layout: 'padded'
-  },
+export const Matrix = meta.story({
+  parameters: { layout: 'padded' },
   render: () => (
-    <div
-      style={{
-        alignItems: 'center',
-        background: 'var(--secondary)',
-        border: '1px solid var(--ring)',
-        borderRadius: 8,
-        display: 'inline-flex',
-        padding: 24
-      }}
-    >
+    <div style={{ display: 'grid', gap: 32, justifyItems: 'start' }}>
       <ThemeSwitcherWithProvider />
+      <div
+        style={{
+          alignItems: 'center',
+          background: 'var(--secondary)',
+          border: '1px solid var(--ring)',
+          borderRadius: 8,
+          display: 'inline-flex',
+          padding: 24
+        }}
+      >
+        <ThemeSwitcherWithProvider />
+      </div>
     </div>
   )
 });
