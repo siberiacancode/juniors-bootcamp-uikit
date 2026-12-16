@@ -137,13 +137,11 @@
   padding: 6px;
   overflow-x: hidden;
   overflow-y: auto;
+  border: 1px solid var(--border-soft);
   border-radius: 24px;
-  background: var(--popover);
-  color: var(--popover-foreground);
-  box-shadow:
-    0 0 0 1px var(--popover-border),
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 12%);
   outline: none;
   transform-origin: var(--transform-origin);
   transition:
@@ -198,14 +196,14 @@
   line-height: 24px;
   font-weight: 500;
   letter-spacing: 0.005em;
-  color: var(--popover-foreground);
+  color: var(--foreground);
   outline: none;
   cursor: default;
   user-select: none;
 }
 
 .item[data-highlighted] {
-  background: var(--popover-item-hover);
+  background: var(--secondary);
 }
 
 .item[data-disabled] {
@@ -243,8 +241,8 @@
   justify-content: center;
   width: 100%;
   height: 24px;
-  background: var(--popover);
-  color: var(--popover-foreground);
+  background: var(--background);
+  color: var(--muted-foreground);
   cursor: default;
 }
 
