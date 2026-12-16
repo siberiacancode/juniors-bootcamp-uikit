@@ -66,10 +66,10 @@ it('Should render as the tag from the "as" prop', () => {
   expect(screen.getByTestId(TYPOGRAPHY_TEST_ID).tagName).toBe('H1');
 });
 
-it('Should apply pixelify font', () => {
+it('Should enable pixelify for span accents', () => {
   render(
     <Typography pixelify data-testid={TYPOGRAPHY_TEST_ID}>
-      Text
+      T<span>e</span>xt
     </Typography>
   );
   expect(screen.getByTestId(TYPOGRAPHY_TEST_ID).classList.contains(styles.pixelify)).toBeTruthy();

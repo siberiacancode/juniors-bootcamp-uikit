@@ -1,55 +1,60 @@
 .typography {
   font-family: var(--font-sans);
+  --typography-weight: initial;
+  font-weight: var(--typography-weight, inherit);
   color: var(--foreground);
   margin: 0;
 }
 
-.pixelify {
+.pixelify > span {
   font-family: var(--font-pixelify-sans);
+  font-size: 1.13em;
+  font-weight: calc(var(--typography-weight) - 200);
+  line-height: 0;
 }
 
 .display {
   font-size: 56px;
   line-height: 1;
-  font-weight: 700;
+  --typography-weight: 700;
   text-transform: uppercase;
 }
 
 .heading-2xl {
   font-size: 52px;
   line-height: 1;
-  font-weight: 800;
+  --typography-weight: 800;
 }
 
 .heading-xl {
   font-size: 48px;
   line-height: 1;
-  font-weight: 800;
+  --typography-weight: 800;
 }
 
 .heading-lg {
   font-size: 40px;
   line-height: 1.1;
-  font-weight: 700;
+  --typography-weight: 700;
 }
 
 .heading-md {
   font-size: 32px;
   line-height: 1.1;
-  font-weight: 700;
+  --typography-weight: 700;
   letter-spacing: -0.03em;
 }
 
 .title-lg {
   font-size: 32px;
   line-height: 40px;
-  font-weight: 700;
+  --typography-weight: 700;
 }
 
 .title-md {
   font-size: 24px;
   line-height: 32px;
-  font-weight: 700;
+  --typography-weight: 700;
   letter-spacing: 0.025em;
 }
 

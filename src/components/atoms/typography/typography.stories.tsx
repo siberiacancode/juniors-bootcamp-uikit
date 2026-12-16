@@ -9,7 +9,11 @@ const meta = preview.meta({
 });
 
 const SPECS = [
-  { variant: 'display', label: 'DISPLAY', specs: ['Nunito  56 → 170 (lg)  Bold  0'] },
+  {
+    variant: 'display',
+    label: 'DISPLAY',
+    specs: ['Nunito  56 → 170 (lg)  Bold  0', 'pixelify  Pixelify Sans  1.13em  Medium']
+  },
   { variant: 'heading-2xl', label: 'heading-2xl', specs: ['Nunito  52 → 96 (md)  ExtraBold  0'] },
   { variant: 'heading-xl', label: 'heading-xl', specs: ['Nunito  48 → 80 (md)  ExtraBold  0'] },
   { variant: 'heading-lg', label: 'heading-lg', specs: ['Nunito  40/44 → 60/68 (lg)  Bold  0'] },
@@ -35,6 +39,11 @@ export const Matrix = meta.story({
       {SPECS.map(({ variant, label, specs }) => (
         <div key={variant} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <Typography variant={variant}>{label}</Typography>
+          {variant === 'display' && (
+            <Typography pixelify variant={variant}>
+              D<span>i</span>splay
+            </Typography>
+          )}
           {specs.map((spec) => (
             <Typography key={spec} style={{ opacity: 0.6 }} variant='body-md'>
               {spec}
