@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
 
 import { testConformance } from '../../../../tests/describe-conformance';
 import { Empty, EmptyDescription, EmptyTitle } from './empty';
@@ -54,5 +55,18 @@ describe('EmptyDescription', () => {
     const description = screen.getByTestId(EMPTY_DESCRIPTION_TEST_ID);
     expect(description.tagName).toBe('P');
     expect(description.textContent).toBe('Try again');
+  });
+});
+
+describe('Empty a11y', () => {
+  it('Should have no accessibility violations', async () => {
+    const { container } = render(
+      <Empty>
+        <EmptyTitle>No results</EmptyTitle>
+        <EmptyDescription>Try a different search.</EmptyDescription>
+      </Empty>
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

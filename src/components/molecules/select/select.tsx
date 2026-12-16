@@ -55,9 +55,11 @@ export const SelectTrigger = ({
   </SelectPrimitive.Trigger>
 );
 
-export type SelectScrollButtonProps = ComponentProps<typeof SelectPrimitive.ScrollUpArrow>;
+export type SelectScrollUpButtonProps = ComponentProps<typeof SelectPrimitive.ScrollUpArrow>;
 
-export const SelectScrollUpButton = ({ className, ...props }: SelectScrollButtonProps) => (
+export type SelectScrollButtonProps = SelectScrollUpButtonProps;
+
+export const SelectScrollUpButton = ({ className, ...props }: SelectScrollUpButtonProps) => (
   <SelectPrimitive.ScrollUpArrow
     className={cn(styles.scroll_button, styles.scroll_up, className)}
     data-slot='select-scroll-up-button'
@@ -67,7 +69,9 @@ export const SelectScrollUpButton = ({ className, ...props }: SelectScrollButton
   </SelectPrimitive.ScrollUpArrow>
 );
 
-export const SelectScrollDownButton = ({ className, ...props }: SelectScrollButtonProps) => (
+export type SelectScrollDownButtonProps = ComponentProps<typeof SelectPrimitive.ScrollDownArrow>;
+
+export const SelectScrollDownButton = ({ className, ...props }: SelectScrollDownButtonProps) => (
   <SelectPrimitive.ScrollDownArrow
     className={cn(styles.scroll_button, styles.scroll_down, className)}
     data-slot='select-scroll-down-button'
@@ -77,13 +81,11 @@ export const SelectScrollDownButton = ({ className, ...props }: SelectScrollButt
   </SelectPrimitive.ScrollDownArrow>
 );
 
-export interface SelectContentProps
-  extends
-    SelectPrimitive.Popup.Props,
-    Pick<
-      SelectPrimitive.Positioner.Props,
-      'align' | 'alignItemWithTrigger' | 'alignOffset' | 'side' | 'sideOffset'
-    > {}
+export type SelectContentProps = SelectPrimitive.Popup.Props &
+  Pick<
+    SelectPrimitive.Positioner.Props,
+    'align' | 'alignItemWithTrigger' | 'alignOffset' | 'side' | 'sideOffset'
+  >;
 
 export const SelectContent = ({
   className,

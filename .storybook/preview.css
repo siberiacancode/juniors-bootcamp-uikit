@@ -1,0 +1,10 @@
+:root {
+  --color-neutral-900: #141414;
+}
+
+body,
+.docs-story {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

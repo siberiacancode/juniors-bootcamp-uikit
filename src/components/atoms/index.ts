@@ -8,6 +8,7 @@ export * from './icon-button/icon-button';
 export * from './input/input';
 export * from './label/label';
 export * from './new-payment-card/new-payment-card';
+export * from './project-card/project-card';
 export * from './saved-payment-card/saved-payment-card';
 export * from './separator/separator';
 export * from './textarea/textarea';

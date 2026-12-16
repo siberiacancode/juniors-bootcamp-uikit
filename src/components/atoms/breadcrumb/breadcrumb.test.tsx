@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
 
 import { testConformance } from '../../../../tests/describe-conformance';
 import {
@@ -15,10 +16,8 @@ import {
 import styles from './breadcrumb.module.css';
 
 const BREADCRUMB_TEST_ID = 'breadcrumb';
-const BREADCRUMB_LINK_TEST_ID = 'breadcrumb-link';
 const BREADCRUMB_PAGE_TEST_ID = 'breadcrumb-page';
 const BREADCRUMB_SEPARATOR_TEST_ID = 'breadcrumb-separator';
-const BREADCRUMB_CUSTOM_SEPARATOR_TEST_ID = 'custom-separator';
 const BREADCRUMB_ELLIPSIS_TEST_ID = 'breadcrumb-ellipsis';
 
 describe('Breadcrumb', () => {
@@ -39,7 +38,7 @@ describe('Breadcrumb', () => {
 
   it('Should render as default', () => {
     render(<Breadcrumb data-testid={BREADCRUMB_TEST_ID} />);
-    expect(screen.getByTestId(BREADCRUMB_TEST_ID).getAttribute('aria-label')).toBe('breadcrumb');
+    expect(screen.getByTestId(BREADCRUMB_TEST_ID)).toHaveAttribute('aria-label', 'breadcrumb');
   });
 });
 
@@ -69,18 +68,7 @@ describe('BreadcrumbLink', () => {
   testConformance(<BreadcrumbLink href='/home'>Home</BreadcrumbLink>, {
     tag: 'A',
     slot: 'breadcrumb-link',
-    rootClass: styles.breadcrumb_link,
-    asChild: true,
-    asChildTag: 'button'
-  });
-
-  it('Should forward the href', () => {
-    render(
-      <BreadcrumbLink data-testid={BREADCRUMB_LINK_TEST_ID} href='/home'>
-        Home
-      </BreadcrumbLink>
-    );
-    expect(screen.getByTestId(BREADCRUMB_LINK_TEST_ID).getAttribute('href')).toBe('/home');
+    rootClass: styles.breadcrumb_link
   });
 });
 
@@ -94,9 +82,9 @@ describe('BreadcrumbPage', () => {
   it('Should mark the current page for assistive tech', () => {
     render(<BreadcrumbPage data-testid={BREADCRUMB_PAGE_TEST_ID}>Current</BreadcrumbPage>);
     const page = screen.getByTestId(BREADCRUMB_PAGE_TEST_ID);
-    expect(page.getAttribute('aria-current')).toBe('page');
-    expect(page.getAttribute('aria-disabled')).toBe('true');
-    expect(page.getAttribute('role')).toBe('link');
+    expect(page).toHaveAttribute('aria-current', 'page');
+    expect(page).toHaveAttribute('aria-disabled', 'true');
+    expect(page).toHaveAttribute('role', 'link');
   });
 });
 
@@ -112,35 +100,25 @@ describe('BreadcrumbSeparator', () => {
     render(<BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID} />);
 
     const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
-    const icon = separator.querySelector('svg')!;
 
-    expect(separator.getAttribute('data-direction')).toBe('right');
-    expect(separator.getAttribute('data-current')).toBe('false');
-    expect(separator.getAttribute('aria-hidden')).toBe('true');
-    expect(separator.getAttribute('role')).toBe('presentation');
-    expect(icon.classList.contains('lucide-chevron-right')).toBeTruthy();
+    expect(separator).toHaveAttribute('data-direction', 'right');
+    expect(separator).toHaveAttribute('aria-hidden', 'true');
+    expect(separator).toHaveAttribute('role', 'presentation');
+    expect(separator.querySelector('svg')).toHaveClass('lucide-chevron-right');
   });
 
-  it('Should apply left direction ', () => {
+  it('Should apply left direction', () => {
     render(<BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID} direction='left' />);
     const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
-    expect(separator.getAttribute('data-direction')).toBe('left');
-    expect(separator.querySelector('.lucide-chevron-left')).toBeTruthy();
-  });
-
-  it('Should apply current flag', () => {
-    render(<BreadcrumbSeparator current data-testid={BREADCRUMB_SEPARATOR_TEST_ID} />);
-    const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
-    expect(separator.getAttribute('data-current')).toBe('true');
+    expect(separator).toHaveAttribute('data-direction', 'left');
+    expect(separator.querySelector('svg')).toHaveClass('lucide-chevron-left');
   });
 
   it('Should render custom children instead of the default icon', () => {
-    render(
-      <BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID}>
-        <span data-testid={BREADCRUMB_CUSTOM_SEPARATOR_TEST_ID}>/</span>
-      </BreadcrumbSeparator>
-    );
-    expect(screen.getByTestId(BREADCRUMB_CUSTOM_SEPARATOR_TEST_ID)).toBeTruthy();
+    render(<BreadcrumbSeparator data-testid={BREADCRUMB_SEPARATOR_TEST_ID}>/</BreadcrumbSeparator>);
+    const separator = screen.getByTestId(BREADCRUMB_SEPARATOR_TEST_ID);
+    expect(separator).toHaveTextContent('/');
+    expect(separator.querySelector('svg')).toBeNull();
   });
 });
 
@@ -154,8 +132,35 @@ describe('BreadcrumbEllipsis', () => {
   it('Should render as default', () => {
     render(<BreadcrumbEllipsis data-testid={BREADCRUMB_ELLIPSIS_TEST_ID} />);
     const ellipsis = screen.getByTestId(BREADCRUMB_ELLIPSIS_TEST_ID);
-    expect(ellipsis.getAttribute('aria-hidden')).toBe('true');
-    expect(ellipsis.getAttribute('role')).toBe('presentation');
-    expect(ellipsis.textContent).toContain('More');
+    expect(ellipsis).not.toHaveAttribute('aria-hidden');
+    expect(ellipsis.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+describe('Breadcrumb a11y', () => {
+  it('Should have no accessibility violations', async () => {
+    const { container } = render(
+      <Breadcrumb aria-label='Path'>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href='/'>Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbEllipsis />
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Profile</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    );
+
+    const navigation = screen.getByRole('navigation', { name: 'Path' });
+    expect(navigation).toContainElement(screen.getByRole('list'));
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName('Profile');
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

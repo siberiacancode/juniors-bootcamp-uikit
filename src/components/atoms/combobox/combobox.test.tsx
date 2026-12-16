@@ -1,15 +1,21 @@
 import { render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
 
 import {
   Combobox,
   ComboboxChip,
   ComboboxChips,
   ComboboxChipsInput,
-  ComboboxInput
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList
 } from './combobox';
 
 import styles from './combobox.module.css';
+
+const CONTENT_TEST_ID = 'combobox-content';
 
 it('applies the input size to both the group and the field', () => {
   render(
@@ -60,4 +66,23 @@ it('allows hiding the remove button on individual chips', () => {
   expect(remove).toHaveAttribute('data-variant', 'ghost');
   expect(remove).toHaveAttribute('data-size', 'sm');
   expect(within(screen.getByTestId('fixed')).queryByRole('button')).toBeNull();
+});
+
+describe('Combobox a11y', () => {
+  it('Should have no accessibility violations', async () => {
+    const { container } = render(
+      <Combobox defaultOpen>
+        <ComboboxInput aria-label='Framework' />
+        <ComboboxContent data-testid={CONTENT_TEST_ID}>
+          <ComboboxList>
+            <ComboboxItem value='vue'>Vue</ComboboxItem>
+            <ComboboxItem value='react'>React</ComboboxItem>
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+    );
+    const content = await screen.findByTestId(CONTENT_TEST_ID);
+    expect(await axe(container)).toHaveNoViolations();
+    expect(await axe(content)).toHaveNoViolations();
+  });
 });

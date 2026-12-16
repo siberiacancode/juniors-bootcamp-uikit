@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
 
 import type { SelectSize } from './select';
 
@@ -265,5 +266,27 @@ describe('Select', () => {
       </Select>
     );
     expect(await screen.findByTestId(GROUP_TEST_ID)).toHaveAccessibleName('Frameworks');
+  });
+});
+
+describe('Select a11y', () => {
+  it('Should have no accessibility violations', async () => {
+    const { container } = render(
+      <Select defaultOpen>
+        <SelectTrigger aria-label='Framework'>
+          <SelectValue placeholder='Choose a framework' />
+        </SelectTrigger>
+        <SelectContent data-testid={CONTENT_TEST_ID}>
+          <SelectGroup>
+            <SelectLabel>Frameworks</SelectLabel>
+            <SelectItem value='vue'>Vue</SelectItem>
+            <SelectItem value='react'>React</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    );
+    const content = await screen.findByTestId(CONTENT_TEST_ID);
+    expect(await axe(container)).toHaveNoViolations();
+    expect(await axe(content)).toHaveNoViolations();
   });
 });

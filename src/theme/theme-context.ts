@@ -1,3 +1,5 @@
+import type { ComponentProps } from 'react';
+
 import { createContext } from 'react';
 
 export const THEMES = ['light', 'system', 'dark'] as const;
@@ -13,3 +15,5 @@ export interface ThemeContextValue {
 }
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export type ThemeContextProps = ComponentProps<typeof ThemeContext>;

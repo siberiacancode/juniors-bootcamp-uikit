@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react';
 
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { cn } from '@siberiacancode/reactuse';
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from 'lucide-react';
-import { Slot } from 'radix-ui';
 
 import styles from './breadcrumb.module.css';
 
@@ -29,21 +30,15 @@ export const BreadcrumbItem = ({ className, ...props }: BreadcrumbItemProps) => 
   <li className={cn(styles.breadcrumb_item, className)} data-slot='breadcrumb-item' {...props} />
 );
 
-export interface BreadcrumbLinkProps extends ComponentProps<'a'> {
-  asChild?: boolean;
-}
+export type BreadcrumbLinkProps = useRender.ComponentProps<'a'>;
 
-export const BreadcrumbLink = ({ asChild = false, className, ...props }: BreadcrumbLinkProps) => {
-  const Component = asChild ? Slot.Root : 'a';
-
-  return (
-    <Component
-      className={cn(styles.breadcrumb_link, className)}
-      data-slot='breadcrumb-link'
-      {...props}
-    />
-  );
-};
+export const BreadcrumbLink = ({ className, render, ...props }: BreadcrumbLinkProps) =>
+  useRender({
+    defaultTagName: 'a',
+    render,
+    props: mergeProps<'a'>({ className: cn(styles.breadcrumb_link, className as string) }, props),
+    state: { slot: 'breadcrumb-link' }
+  });
 
 export type BreadcrumbPageProps = ComponentProps<'span'>;
 
@@ -59,14 +54,12 @@ export const BreadcrumbPage = ({ className, ...props }: BreadcrumbPageProps) => 
 );
 
 export interface BreadcrumbSeparatorProps extends ComponentProps<'li'> {
-  current?: boolean;
   direction?: 'left' | 'right';
 }
 
 export const BreadcrumbSeparator = ({
   children,
   className,
-  current = false,
   direction = 'right',
   ...props
 }: BreadcrumbSeparatorProps) => {
@@ -76,7 +69,6 @@ export const BreadcrumbSeparator = ({
     <li
       aria-hidden='true'
       className={cn(styles.breadcrumb_separator, className)}
-      data-current={current}
       data-direction={direction}
       data-slot='breadcrumb-separator'
       role='presentation'
@@ -91,13 +83,10 @@ export type BreadcrumbEllipsisProps = ComponentProps<'span'>;
 
 export const BreadcrumbEllipsis = ({ className, ...props }: BreadcrumbEllipsisProps) => (
   <span
-    aria-hidden='true'
     className={cn(styles.breadcrumb_ellipsis, className)}
     data-slot='breadcrumb-ellipsis'
-    role='presentation'
     {...props}
   >
-    <EllipsisIcon />
-    <span className={styles.sr_only}>More</span>
+    <EllipsisIcon aria-hidden='true' />
   </span>
 );

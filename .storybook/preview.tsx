@@ -7,6 +7,7 @@ import { ThemeProvider, useTheme } from '../src/theme';
 import { getStorybookTheme, STORYBOOK_THEME_CHANGE_EVENT } from './theme';
 
 import '../src/assets/base.css';
+import './preview.css';
 
 const StorybookTheme = () => {
   const { value } = useTheme();

@@ -53,13 +53,6 @@ export const FieldGroup = ({ className, ...props }: FieldGroupProps) => (
 
 export interface FieldProps extends ComponentProps<'div'> {
   disabled?: boolean;
-  invalid?: boolean;
-  orientation?: FieldOrientation;
-  required?: boolean;
-}
-
-export interface FieldProps extends ComponentProps<'div'> {
-  disabled?: boolean;
   error?: ReactNode;
   id?: string;
   invalid?: boolean;

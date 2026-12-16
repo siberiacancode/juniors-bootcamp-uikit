@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { SearchIcon } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
+import { axe } from 'vitest-axe';
 
 import type { InputGroupAddonAlign, InputGroupSize } from './input-group';
 
@@ -185,5 +186,23 @@ describe('InputGroupTextarea', () => {
     expect(
       screen.getByTestId(TEXTAREA_TEST_ID).classList.contains(styles.input_group_textarea)
     ).toBeTruthy();
+  });
+});
+
+describe('InputGroup a11y', () => {
+  it('Should have no accessibility violations', async () => {
+    const { container } = render(
+      <InputGroup>
+        <InputGroupAddon>
+          <SearchIcon aria-hidden='true' />
+        </InputGroupAddon>
+        <InputGroupInput aria-label='Search projects' />
+        <InputGroupAddon align='inline-end'>
+          <InputGroupButton>Search</InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

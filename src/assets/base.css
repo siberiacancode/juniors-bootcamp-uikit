@@ -203,6 +203,9 @@
   --input-border-focus: var(--color-neutral-700);
   --input-placeholder: var(--color-neutral-700);
 
+  --overlay: color-mix(in srgb, var(--color-neutral-900) 40%, transparent);
+  --overlay-blur: 4px;
+
   /* Popover (Select / dropdowns) */
   --popover: var(--color-neutral-50);
   --popover-foreground: var(--color-neutral-900);

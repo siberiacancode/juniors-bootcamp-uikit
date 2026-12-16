@@ -12,15 +12,15 @@ import styles from './combobox.module.css';
 
 export const Combobox = ComboboxPrimitive.Root;
 
-export const ComboboxValue = (props: ComboboxPrimitive.Value.Props) => (
+export type ComboboxValueProps = ComboboxPrimitive.Value.Props;
+
+export const ComboboxValue = (props: ComboboxValueProps) => (
   <ComboboxPrimitive.Value data-slot='combobox-value' {...props} />
 );
 
-export const ComboboxTrigger = ({
-  children,
-  className,
-  ...props
-}: ComboboxPrimitive.Trigger.Props) => (
+export type ComboboxTriggerProps = ComboboxPrimitive.Trigger.Props;
+
+export const ComboboxTrigger = ({ children, className, ...props }: ComboboxTriggerProps) => (
   <ComboboxPrimitive.Trigger
     className={cn(styles.trigger, className)}
     data-slot='combobox-trigger'
@@ -31,7 +31,9 @@ export const ComboboxTrigger = ({
   </ComboboxPrimitive.Trigger>
 );
 
-export const ComboboxClear = ({ className, ...props }: ComboboxPrimitive.Clear.Props) => (
+export type ComboboxClearProps = ComboboxPrimitive.Clear.Props;
+
+export const ComboboxClear = ({ className, ...props }: ComboboxClearProps) => (
   <ComboboxPrimitive.Clear
     aria-label='Очистить'
     className={cn(styles.clear, className)}
@@ -113,7 +115,9 @@ export const ComboboxContent = ({
   </ComboboxPrimitive.Portal>
 );
 
-export const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Props) => (
+export type ComboboxListProps = ComboboxPrimitive.List.Props;
+
+export const ComboboxList = ({ className, ...props }: ComboboxListProps) => (
   <ComboboxPrimitive.List
     className={cn(styles.list, className)}
     data-slot='combobox-list'
@@ -121,7 +125,9 @@ export const ComboboxList = ({ className, ...props }: ComboboxPrimitive.List.Pro
   />
 );
 
-export const ComboboxItem = ({ children, className, ...props }: ComboboxPrimitive.Item.Props) => (
+export type ComboboxItemProps = ComboboxPrimitive.Item.Props;
+
+export const ComboboxItem = ({ children, className, ...props }: ComboboxItemProps) => (
   <ComboboxPrimitive.Item
     className={cn(styles.item, className)}
     data-slot='combobox-item'
@@ -134,7 +140,9 @@ export const ComboboxItem = ({ children, className, ...props }: ComboboxPrimitiv
   </ComboboxPrimitive.Item>
 );
 
-export const ComboboxGroup = ({ className, ...props }: ComboboxPrimitive.Group.Props) => (
+export type ComboboxGroupProps = ComboboxPrimitive.Group.Props;
+
+export const ComboboxGroup = ({ className, ...props }: ComboboxGroupProps) => (
   <ComboboxPrimitive.Group
     className={cn(styles.group, className)}
     data-slot='combobox-group'
@@ -142,7 +150,9 @@ export const ComboboxGroup = ({ className, ...props }: ComboboxPrimitive.Group.P
   />
 );
 
-export const ComboboxLabel = ({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) => (
+export type ComboboxLabelProps = ComboboxPrimitive.GroupLabel.Props;
+
+export const ComboboxLabel = ({ className, ...props }: ComboboxLabelProps) => (
   <ComboboxPrimitive.GroupLabel
     className={cn(styles.group_label, className)}
     data-slot='combobox-label'
@@ -150,13 +160,19 @@ export const ComboboxLabel = ({ className, ...props }: ComboboxPrimitive.GroupLa
   />
 );
 
+export type ComboboxGroupLabelProps = ComboboxLabelProps;
+
 export const ComboboxGroupLabel = ComboboxLabel;
 
-export const ComboboxCollection = (props: ComboboxPrimitive.Collection.Props) => (
+export type ComboboxCollectionProps = ComboboxPrimitive.Collection.Props;
+
+export const ComboboxCollection = (props: ComboboxCollectionProps) => (
   <ComboboxPrimitive.Collection data-slot='combobox-collection' {...props} />
 );
 
-export const ComboboxEmpty = ({ className, ...props }: ComboboxPrimitive.Empty.Props) => (
+export type ComboboxEmptyProps = ComboboxPrimitive.Empty.Props;
+
+export const ComboboxEmpty = ({ className, ...props }: ComboboxEmptyProps) => (
   <ComboboxPrimitive.Empty
     className={cn(styles.empty, className)}
     data-slot='combobox-empty'
@@ -164,7 +180,9 @@ export const ComboboxEmpty = ({ className, ...props }: ComboboxPrimitive.Empty.P
   />
 );
 
-export const ComboboxSeparator = ({ className, ...props }: ComboboxPrimitive.Separator.Props) => (
+export type ComboboxSeparatorProps = ComboboxPrimitive.Separator.Props;
+
+export const ComboboxSeparator = ({ className, ...props }: ComboboxSeparatorProps) => (
   <ComboboxPrimitive.Separator
     className={cn(styles.separator, className)}
     data-slot='combobox-separator'
@@ -172,7 +190,9 @@ export const ComboboxSeparator = ({ className, ...props }: ComboboxPrimitive.Sep
   />
 );
 
-export const ComboboxChips = ({ className, ...props }: ComboboxPrimitive.Chips.Props) => (
+export type ComboboxChipsProps = ComboboxPrimitive.Chips.Props;
+
+export const ComboboxChips = ({ className, ...props }: ComboboxChipsProps) => (
   <ComboboxPrimitive.Chips
     className={cn(styles.chips, className)}
     data-slot='combobox-chips'
@@ -207,7 +227,9 @@ export const ComboboxChip = ({
   </ComboboxPrimitive.Chip>
 );
 
-export const ComboboxChipsInput = ({ className, ...props }: ComboboxPrimitive.Input.Props) => (
+export type ComboboxChipsInputProps = ComboboxPrimitive.Input.Props;
+
+export const ComboboxChipsInput = ({ className, ...props }: ComboboxChipsInputProps) => (
   <ComboboxPrimitive.Input
     className={cn(styles.chips_input, className)}
     data-slot='combobox-chips-input'
