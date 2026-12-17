@@ -16,5 +16,5 @@ const mutate = getFiles('src')
 export default {
   testRunner: 'vitest',
   plugins: ['@stryker-mutator/vitest-runner'],
-  mutate
+  mutate: [...mutate, 'src/icons/*-icon.tsx']
 };

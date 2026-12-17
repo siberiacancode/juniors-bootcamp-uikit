@@ -52,6 +52,7 @@ export default defineConfig({
   publicDir: false,
   plugins: [
     dts({
+      aliasesExclude: external,
       tsconfigPath: './tsconfig.json',
       entryRoot: 'src',
       include: ['src'],
@@ -69,6 +70,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: 'src/index.ts',
+        'icons/index': 'src/icons/index.ts',
         'theme/index': 'src/theme/index.ts'
       }
     },

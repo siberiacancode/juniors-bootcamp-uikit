@@ -29,6 +29,7 @@ it('Should render as default', () => {
   expect(chip.getAttribute('data-size')).toBe('md');
   expect(chip.getAttribute('data-state')).toBe('off');
   expect(chip.getAttribute('aria-pressed')).toBe('false');
+  expect(chip).toHaveClass(styles.default, styles.md);
   expect(chip.getAttribute('type')).toBe('button');
 });
 
@@ -78,10 +79,18 @@ SIZES.forEach((size) => {
 });
 
 it('Should toggle pressed state on click when uncontrolled', () => {
-  render(<Chip data-testid={CHIP_TEST_ID}>Chip</Chip>);
+  const onClick = vi.fn();
+  const onPressedChange = vi.fn();
+  render(
+    <Chip data-testid={CHIP_TEST_ID} onClick={onClick} onPressedChange={onPressedChange}>
+      Chip
+    </Chip>
+  );
   const chip = screen.getByTestId(CHIP_TEST_ID);
 
   act(() => chip.click());
+  expect(onClick).toHaveBeenCalledTimes(1);
+  expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(true);
   expect(chip.getAttribute('data-state')).toBe('on');
   expect(chip.getAttribute('aria-pressed')).toBe('true');
 
@@ -99,18 +108,6 @@ it('Should render pressed with defaultPressed', () => {
   const chip = screen.getByTestId(CHIP_TEST_ID);
   expect(chip.getAttribute('data-state')).toBe('on');
   expect(chip.getAttribute('aria-pressed')).toBe('true');
-});
-
-it('Should call onPressedChange', () => {
-  const onPressedChange = vi.fn();
-  render(
-    <Chip data-testid={CHIP_TEST_ID} onPressedChange={onPressedChange}>
-      Chip
-    </Chip>
-  );
-  act(() => screen.getByTestId(CHIP_TEST_ID).click());
-  expect(onPressedChange).toHaveBeenCalledTimes(1);
-  expect(onPressedChange).toHaveBeenCalledWith(true);
 });
 
 it('Should stay controlled by prop', () => {
@@ -141,20 +138,6 @@ it('Should render a custom icon', () => {
     </Chip>
   );
   expect(screen.getByTestId(CUSTOM_ICON_TEST_ID)).toBeTruthy();
-});
-
-it('Should handle click', () => {
-  const onClick = vi.fn();
-
-  render(
-    <Chip data-testid={CHIP_TEST_ID} onClick={onClick}>
-      Chip
-    </Chip>
-  );
-
-  act(() => screen.getByTestId(CHIP_TEST_ID).click());
-
-  expect(onClick).toHaveBeenCalledTimes(1);
 });
 
 it('Should be disabled', () => {

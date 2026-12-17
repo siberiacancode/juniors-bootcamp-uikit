@@ -28,6 +28,7 @@ it('Should render as default', () => {
   expect(iconButton.getAttribute('data-variant')).toBe('primary');
   expect(iconButton.getAttribute('data-size')).toBe('md');
   expect(iconButton.getAttribute('data-shape')).toBe('rounded');
+  expect(iconButton).toHaveClass(styles.primary, styles.md, styles.rounded);
 });
 
 VARIANTS.forEach((variant) => {

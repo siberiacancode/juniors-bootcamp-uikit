@@ -40,7 +40,7 @@ const Example = (props: DrawerProps) => (
 );
 
 describe('Drawer', () => {
-  it('Should assign the trigger and close slots', async () => {
+  it('Should assign the drawer action slots', async () => {
     render(<Example defaultOpen />);
     expect(screen.getByText('Open')).toHaveAttribute('data-slot', 'drawer-trigger');
     expect(await screen.findByText('Close')).toHaveAttribute('data-slot', 'drawer-close');
@@ -82,12 +82,14 @@ describe('DrawerContent', () => {
     expect(getSlot('content')).toHaveTextContent('Actions');
   });
 
-  it.each(['left', 'right'] as const)('Should hide the handle for %s panels', async (direction) => {
-    render(<Example defaultOpen swipeDirection={direction} />);
-    const popup = await screen.findByRole('dialog');
-    expect(popup).toHaveAttribute('data-swipe-direction', direction);
-    expect(popup).toHaveAttribute('data-swipe-axis', 'x');
-    expect(getSlot('swipe-handle')).toBeNull();
+  (['left', 'right'] as const).forEach((direction) => {
+    it(`Should hide the handle for ${direction} panels`, async () => {
+      render(<Example defaultOpen swipeDirection={direction} />);
+      const popup = await screen.findByRole('dialog');
+      expect(popup).toHaveAttribute('data-swipe-direction', direction);
+      expect(popup).toHaveAttribute('data-swipe-axis', 'x');
+      expect(getSlot('swipe-handle')).toBeNull();
+    });
   });
 
   it('Should allow hiding the handle on vertical drawers', async () => {
@@ -98,14 +100,16 @@ describe('DrawerContent', () => {
     expect(getSlot('swipe-handle')).toBeNull();
   });
 
-  it.each([false, 'trap-focus'] as const)('Should omit the overlay for modal=%s', async (modal) => {
-    render(<Example defaultOpen modal={modal} />);
-    await screen.findByRole('dialog');
-    expect(getSlot('viewport')).toHaveAttribute('data-modal', String(modal));
-    expect(getSlot('overlay')).toBeNull();
+  ([false, 'trap-focus'] as const).forEach((modal) => {
+    it(`Should omit the overlay for modal=${modal}`, async () => {
+      render(<Example defaultOpen modal={modal} />);
+      await screen.findByRole('dialog');
+      expect(getSlot('viewport')).toHaveAttribute('data-modal', String(modal));
+      expect(getSlot('overlay')).toBeNull();
+    });
   });
 
-  it('Should mark the popup and overlay when snap points are configured', async () => {
+  it('Should mark the drawer layers with snap points', async () => {
     render(<Example defaultOpen snapPoints={[0.5, 1]} />);
     const popup = await screen.findByRole('dialog');
     expect(popup).toHaveAttribute('data-snap-points', '');

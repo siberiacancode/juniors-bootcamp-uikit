@@ -44,6 +44,7 @@ describe('InputGroup', () => {
     const inputGroup = screen.getByTestId(INPUT_GROUP_TEST_ID);
 
     expect(inputGroup.getAttribute('data-size')).toBe('md');
+    expect(inputGroup).toHaveClass(styles.md);
   });
 
   SIZES.forEach((size) => {
@@ -89,6 +90,7 @@ describe('InputGroupAddon', () => {
     const addon = screen.getByTestId(ADDON_TEST_ID);
 
     expect(addon.getAttribute('data-align')).toBe('inline-start');
+    expect(addon).toHaveClass(styles['inline-start']);
   });
 
   ADDON_ALIGNS.forEach((align) => {
@@ -140,7 +142,7 @@ describe('InputGroupButton', () => {
     rootClass: styles.input_group_button
   });
 
-  it('Should apply default size, type and variant', () => {
+  it('Should apply the default button props', () => {
     render(<InputGroupButton data-testid={BUTTON_TEST_ID}>x</InputGroupButton>);
     const button = screen.getByTestId(BUTTON_TEST_ID);
 
@@ -149,13 +151,15 @@ describe('InputGroupButton', () => {
     expect(button.getAttribute('data-variant')).toBe('ghost');
   });
 
-  it('Should override the default size', () => {
-    render(
-      <InputGroupButton data-testid={BUTTON_TEST_ID} size='md'>
-        x
-      </InputGroupButton>
-    );
-    expect(screen.getByTestId(BUTTON_TEST_ID).getAttribute('data-size')).toBe('md');
+  SIZES.forEach((size) => {
+    it(`Should apply "${size}" size`, () => {
+      render(
+        <InputGroupButton data-testid={BUTTON_TEST_ID} size={size}>
+          x
+        </InputGroupButton>
+      );
+      expect(screen.getByTestId(BUTTON_TEST_ID)).toHaveAttribute('data-size', size);
+    });
   });
 });
 

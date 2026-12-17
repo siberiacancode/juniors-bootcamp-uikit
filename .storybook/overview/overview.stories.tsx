@@ -189,7 +189,7 @@ const Authors = () => (
     <p>Кто собрал задание «Пиццерия»</p>
     {['debabin', 'masha_k'].map((name, index) => (
       <div key={name} className={styles.author}>
-        <Avatar className={index ? styles.yellow : undefined}>
+        <Avatar className={index ? styles.accentAvatar : undefined}>
           <AvatarFallback>{index ? 'МК' : 'ДС'}</AvatarFallback>
           {!index && <AvatarBadge />}
         </Avatar>
@@ -204,7 +204,7 @@ const Authors = () => (
     <div className={styles.author}>
       <AvatarGroup>
         {['ИВ', 'АГ', '+8'].map((initials) => (
-          <Avatar key={initials} className={initials === 'АГ' ? styles.yellow : undefined}>
+          <Avatar key={initials} className={initials === 'АГ' ? styles.accentAvatar : undefined}>
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
         ))}

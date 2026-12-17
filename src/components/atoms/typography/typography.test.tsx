@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import type { TypographyVariant } from './typography';
 
 import { testConformance } from '../../../../tests/describe-conformance';
-import { Typography } from './typography';
+import { Typography, typographyVariants } from './typography';
 
 import styles from './typography.module.css';
 
@@ -34,11 +34,17 @@ testConformance(<Typography>Text</Typography>, {
   asChildTag: 'span'
 });
 
+it('Should expose the default classes through typographyVariants', () => {
+  const classes = typographyVariants().split(' ');
+  expect(classes).toEqual(expect.arrayContaining([styles.typography, styles['body-md']]));
+  expect(classes).not.toContain(styles.pixelify);
+});
+
 it('Should render as default', () => {
   render(<Typography data-testid={TYPOGRAPHY_TEST_ID}>Text</Typography>);
   const typography = screen.getByTestId(TYPOGRAPHY_TEST_ID);
 
-  expect(typography.tagName).toBe('DIV');
+  expect(typography).not.toHaveClass(styles.pixelify);
   expect(typography.textContent).toBe('Text');
   expect(typography.getAttribute('data-variant')).toBe('body-md');
   expect(typography.classList.contains(styles['body-md'])).toBeTruthy();

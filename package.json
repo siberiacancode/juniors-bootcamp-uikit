@@ -1,7 +1,7 @@
 {
   "name": "@siberiacancode/uikit",
   "type": "module",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "UI-kit for juniorsbootcamp",
   "author": {
     "name": "SIBERIA CAN CODE 🧊",
@@ -27,6 +27,16 @@
         "default": "./dist/cjs/index.cjs"
       }
     },
+    "./icons": {
+      "import": {
+        "types": "./dist/types/icons/index.d.ts",
+        "default": "./dist/esm/icons/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types/icons/index.d.ts",
+        "default": "./dist/cjs/icons/index.cjs"
+      }
+    },
     "./theme": {
       "import": {
         "types": "./dist/types/theme/index.d.ts",
@@ -43,7 +53,8 @@
   "module": "dist/esm/index.mjs",
   "types": "dist/types/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "LICENSE-fluentui-emoji"
   ],
   "scripts": {
     "prepublishOnly": "pnpm unit-test --run && pnpm build",

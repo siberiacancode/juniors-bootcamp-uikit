@@ -1,4 +1,9 @@
 .overview {
+  --accent-primary: color-mix(in srgb, var(--color-green-500) 22%, var(--background));
+  --accent-primary-hover: color-mix(in srgb, var(--color-green-500) 30%, var(--background));
+  --accent-foreground: color-mix(in srgb, var(--color-green-500) 25%, var(--foreground));
+  --section-marker: color-mix(in srgb, var(--color-green-500) 55%, var(--foreground));
+
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
@@ -108,9 +113,11 @@
   font-weight: 700;
   background: var(--border-soft);
 }
-.author [data-slot='avatar'].yellow {
-  background: var(--color-yellow-300);
-  color: black;
+.author [data-slot='avatar'].accentAvatar {
+  background: var(--accent-primary);
+}
+.accentAvatar [data-slot='avatar-fallback'] {
+  color: var(--accent-foreground);
 }
 .crumbs {
   gap: 10px;
@@ -262,7 +269,7 @@
 }
 .sheet button[aria-current='true']:before {
   content: '';
-  background: var(--color-yellow-300);
+  background: var(--section-marker);
   width: 8px;
   height: 8px;
   border-radius: 50%;

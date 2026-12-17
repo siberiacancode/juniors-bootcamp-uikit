@@ -8,30 +8,31 @@ import {
   AvatarImage
 } from './avatar';
 
-const GITHUB_AVATAR_SRC = 'https://github.com/debabin.png';
-const BROKEN_AVATAR_SRC = 'https://broken.example/avatar.png';
+const AVATAR_SRC = `${import.meta.env.BASE_URL}brand/apple-touch-icon.png`;
+const BROKEN_AVATAR_SRC = 'data:image/png;base64,AAAA';
+
+const SIZES = ['sm', 'md', 'lg', 'xl'] as const;
 
 const meta = preview.meta({
   component: Avatar,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  args: { size: 'md' },
+  argTypes: { size: { control: 'radio', options: SIZES } },
+  parameters: { layout: 'centered' }
 });
 
+export default meta;
+
 export const Playground = meta.story({
-  render: () => (
-    <Avatar>
-      <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
+  render: (args) => (
+    <Avatar {...args}>
+      <AvatarImage alt='Juniors Bootcamp' src={AVATAR_SRC} />
       <AvatarFallback>DB</AvatarFallback>
     </Avatar>
   )
 });
 
-const SIZES = [24, 32, 48];
-const GROUPS = [
-  { label: 'Default' },
-  { label: 'With count', count: '+5' },
-  { label: 'Spacing −4', spacing: -4 },
-  { label: 'Spacing −16', spacing: -16 }
-];
+const GROUPS = [{ label: 'Default' }, { label: 'With count', count: '+5' }];
 
 export const Matrix = meta.story({
   parameters: { layout: 'padded' },
@@ -42,17 +43,17 @@ export const Matrix = meta.story({
           key={size}
           style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}
         >
-          <small>{size}px</small>
+          <small>{size}</small>
           {['Image', 'Broken image', 'Fallback', 'Delayed fallback', 'Online', 'Busy'].map(
             (state) => (
               <div
                 key={state}
-                style={{ display: 'grid', gap: 8, justifyItems: 'center', width: 112 }}
+                style={{ display: 'grid', gap: 8, justifyItems: 'center', minWidth: 112 }}
               >
                 <small>{state}</small>
-                <Avatar style={{ width: size, height: size, fontSize: size * 0.4 }}>
+                <Avatar size={size}>
                   {(state === 'Image' || state === 'Online') && (
-                    <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
+                    <AvatarImage alt='Juniors Bootcamp' src={AVATAR_SRC} />
                   )}
                   {(state === 'Broken image' || state === 'Delayed fallback') && (
                     <AvatarImage alt='Битая ссылка' src={BROKEN_AVATAR_SRC} />
@@ -64,7 +65,6 @@ export const Matrix = meta.story({
                   {state === 'Busy' && (
                     <AvatarBadge
                       aria-label='Не беспокоить'
-                      placement='top-right'
                       role='img'
                       style={{ background: 'var(--color-red-500)' }}
                     />
@@ -79,9 +79,9 @@ export const Matrix = meta.story({
         {GROUPS.map((group) => (
           <div key={group.label} style={{ display: 'grid', gap: 8 }}>
             <small>{group.label}</small>
-            <AvatarGroup spacing={group.spacing}>
+            <AvatarGroup>
               <Avatar>
-                <AvatarImage alt='debabin' src={GITHUB_AVATAR_SRC} />
+                <AvatarImage alt='Juniors Bootcamp' src={AVATAR_SRC} />
                 <AvatarFallback>DB</AvatarFallback>
               </Avatar>
               <Avatar>

@@ -1,40 +1,76 @@
 .avatar {
   position: relative;
   display: inline-flex;
-  width: 32px;
-  height: 32px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
   border-radius: 9999px;
-  background: var(--color-neutral-100);
-  color: var(--foreground);
+  background: var(--muted);
   font-family: var(--font-sans);
-  isolation: isolate;
   user-select: none;
 }
 
+.avatar[data-size='sm'] {
+  width: 40px;
+  height: 40px;
+}
+
+.avatar[data-size='lg'] {
+  width: 52px;
+  height: 52px;
+}
+
+.avatar[data-size='xl'] {
+  width: 104px;
+  height: 104px;
+}
+
 .avatar_image {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  object-fit: cover;
-  border-radius: 9999px;
+  width: 84%;
+  height: 84%;
+  margin-top: -2%;
+  object-fit: contain;
 }
 
 .avatar_fallback {
   display: flex;
-  width: 100%;
-  height: 100%;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  border-radius: 9999px;
+  width: 100%;
+  height: 100%;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 800;
 }
 
-.avatar_fallback :global(svg) {
-  width: 20px;
-  height: 20px;
+.avatar[data-size='sm'] .avatar_fallback {
+  font-size: 17px;
+}
+
+.avatar[data-size='lg'] .avatar_fallback {
+  font-size: 20px;
+}
+
+.avatar[data-size='xl'] .avatar_fallback {
+  font-size: 44px;
+}
+
+@media (min-width: 640px) {
+  .avatar[data-size='xl'] {
+    width: 144px;
+    height: 144px;
+  }
+  .avatar[data-size='xl'] .avatar_fallback {
+    font-size: 60px;
+  }
+}
+
+.avatar:has(> .avatar_badge) {
+  overflow: visible;
 }
 
 .avatar_badge {
@@ -49,7 +85,7 @@
   justify-content: center;
   border: 2px solid var(--background);
   border-radius: 9999px;
-  background: var(--color-green-500);
+  background: var(--color-green-300);
 }
 
 .avatar_group {

@@ -1,3 +1,4 @@
+export * from './accordion/accordion';
 export * from './chip-group/chip-group';
 export * from './drawer/drawer';
 export * from './field/field';

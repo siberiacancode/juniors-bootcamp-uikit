@@ -1,0 +1,123 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.accordion_item {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: var(--secondary);
+}
+
+.accordion_header {
+  display: flex;
+  margin: 0;
+  font: inherit;
+}
+
+.accordion_trigger {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  text-align: left;
+  outline: none;
+  cursor: pointer;
+}
+
+.accordion_trigger:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+}
+
+.accordion_trigger:disabled,
+.accordion_trigger[aria-disabled='true'] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.accordion_trigger_icon {
+  pointer-events: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  transition: transform 200ms ease;
+}
+
+.accordion_trigger[aria-expanded='true'] .accordion_trigger_icon {
+  transform: rotate(180deg);
+}
+
+.accordion_content {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+  transition: height 200ms ease-out;
+}
+
+.accordion_content[data-starting-style],
+.accordion_content[data-ending-style] {
+  height: 0;
+}
+
+.accordion_content_inner {
+  padding-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.accordion_content_inner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.accordion_content_inner a:hover {
+  color: var(--foreground);
+}
+
+.accordion_content_inner p:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .accordion_item {
+    padding: 24px 32px;
+  }
+
+  .accordion_trigger {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .accordion_trigger_icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .accordion_content_inner {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion_content,
+  .accordion_trigger_icon {
+    transition: none;
+  }
+}

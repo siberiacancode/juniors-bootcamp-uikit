@@ -1,130 +1,55 @@
-import type { ComponentProps, HTMLAttributeReferrerPolicy, ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
-import { cn, useImage, useTimeout } from '@siberiacancode/reactuse';
-import { createContext, use, useState } from 'react';
+import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
+import { cn } from '@siberiacancode/reactuse';
 
 import styles from './avatar.module.css';
 
-type AvatarStatus = 'error' | 'idle' | 'loading' | 'success';
+export type AvatarSize = 'lg' | 'md' | 'sm' | 'xl';
 
-interface AvatarContextValue {
-  status: AvatarStatus;
-  setStatus: (status: AvatarStatus) => void;
+export interface AvatarProps extends AvatarPrimitive.Root.Props {
+  size?: AvatarSize;
 }
 
-const AvatarContext = createContext<AvatarContextValue | null>(null);
-
-const useAvatarContext = () => {
-  const context = use(AvatarContext);
-  if (!context) throw new Error('Avatar parts must be used within Avatar');
-  return context;
-};
-
-export type AvatarProps = ComponentProps<'span'>;
-
-export const Avatar = ({ className, ...props }: AvatarProps) => {
-  const [status, setStatus] = useState<AvatarStatus>('idle');
-
-  return (
-    <AvatarContext value={{ status, setStatus }}>
-      <span className={cn(styles.avatar, className)} data-slot='avatar' {...props} />
-    </AvatarContext>
-  );
-};
-
-export interface AvatarImageProps extends Omit<ComponentProps<'img'>, 'src'> {
-  crossorigin?: string;
-  referrerPolicy?: HTMLAttributeReferrerPolicy | undefined;
-  sizes?: string;
-  src: string;
-  srcset?: string;
-}
-
-export const AvatarImage = ({
-  className,
-  src,
-  crossorigin,
-  referrerPolicy,
-  sizes,
-  srcset,
-  ...props
-}: AvatarImageProps) => {
-  const context = useAvatarContext();
-
-  const image = useImage(src, {
-    crossorigin,
-    referrerPolicy,
-    sizes,
-    srcset,
-    onSuccess: () => context.setStatus('success'),
-    onError: () => context.setStatus('error')
-  });
-
-  if (!image.isSuccess) return null;
-
-  return (
-    <img
-      className={cn(styles.avatar_image, className)}
-      data-slot='avatar-image'
-      referrerPolicy={referrerPolicy}
-      sizes={sizes}
-      src={src}
-      srcSet={srcset}
-      {...props}
-    />
-  );
-};
-
-export interface AvatarFallbackProps extends ComponentProps<'span'> {
-  children?: ReactNode;
-  delay?: number;
-}
-
-export const AvatarFallback = ({ className, delay, children, ...props }: AvatarFallbackProps) => {
-  const context = useAvatarContext();
-  const timeout = useTimeout(() => {}, delay);
-  const canRender = delay === undefined || timeout.ready;
-
-  if (!canRender || context.status === 'success') return null;
-
-  return (
-    <span className={cn(styles.avatar_fallback, className)} data-slot='avatar-fallback' {...props}>
-      {children}
-    </span>
-  );
-};
-
-export type AvatarBadgePlacement = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
-
-export interface AvatarBadgeProps extends ComponentProps<'span'> {
-  placement?: AvatarBadgePlacement;
-}
-
-export const AvatarBadge = ({
-  className,
-  placement = 'bottom-right',
-  ...props
-}: AvatarBadgeProps) => (
-  <span
-    className={cn(styles.avatar_badge, className)}
-    data-placement={placement}
-    data-slot='avatar-badge'
+export const Avatar = ({ className, size = 'md', ...props }: AvatarProps) => (
+  <AvatarPrimitive.Root
+    className={cn(styles.avatar, className)}
+    data-size={size}
+    data-slot='avatar'
     {...props}
   />
 );
 
-export interface AvatarGroupProps extends ComponentProps<'div'> {
-  spacing?: number;
-}
+export type AvatarImageProps = AvatarPrimitive.Image.Props;
 
-export const AvatarGroup = ({ className, spacing, style, ...props }: AvatarGroupProps) => (
+export const AvatarImage = ({ className, ...props }: AvatarImageProps) => (
+  <AvatarPrimitive.Image
+    className={cn(styles.avatar_image, className)}
+    data-slot='avatar-image'
+    {...props}
+  />
+);
+
+export type AvatarFallbackProps = AvatarPrimitive.Fallback.Props;
+
+export const AvatarFallback = ({ className, ...props }: AvatarFallbackProps) => (
+  <AvatarPrimitive.Fallback
+    className={cn(styles.avatar_fallback, className)}
+    data-slot='avatar-fallback'
+    {...props}
+  />
+);
+
+export type AvatarBadgeProps = ComponentProps<'span'>;
+
+export const AvatarBadge = ({ className, ...props }: AvatarBadgeProps) => (
+  <span className={cn(styles.avatar_badge, className)} data-slot='avatar-badge' {...props} />
+);
+
+export type AvatarGroupProps = ComponentProps<'div'>;
+
+export const AvatarGroup = ({ className, ...props }: AvatarGroupProps) => (
   <div
-    style={{
-      ...style,
-      ...(typeof spacing === 'number' && {
-        '--avatar-group-spacing': `${spacing}px`
-      })
-    }}
     className={cn(styles.avatar_group, className)}
     data-slot='avatar-group'
     role='group'
@@ -132,14 +57,12 @@ export const AvatarGroup = ({ className, spacing, style, ...props }: AvatarGroup
   />
 );
 
-export type AvatarGroupCountProps = ComponentProps<'span'>;
+export type AvatarGroupCountProps = ComponentProps<'div'>;
 
-export const AvatarGroupCount = ({ className, children, ...props }: AvatarGroupCountProps) => (
-  <span
+export const AvatarGroupCount = ({ className, ...props }: AvatarGroupCountProps) => (
+  <div
     className={cn(styles.avatar, styles.avatar_group_count, className)}
     data-slot='avatar-group-count'
     {...props}
-  >
-    {children}
-  </span>
+  />
 );

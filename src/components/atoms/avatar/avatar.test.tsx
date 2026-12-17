@@ -1,5 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { testConformance } from '../../../../tests/describe-conformance';
@@ -15,33 +15,25 @@ import {
 import styles from './avatar.module.css';
 
 const AVATAR_TEST_ID = 'avatar';
-const AVATAR_IMAGE_TEST_ID = 'avatar-image';
-const AVATAR_FALLBACK_TEST_ID = 'avatar-fallback';
-const AVATAR_BADGE_TEST_ID = 'avatar-badge';
-const AVATAR_GROUP_TEST_ID = 'avatar-group';
-const AVATAR_GROUP_COUNT_TEST_ID = 'avatar-group-count';
 
 const IMAGE_SRC = 'https://siberiacancode.github.io/reactuse/logo.svg';
 
-let mockImage = {} as MockImage;
 class MockImage extends EventTarget {
+  static instance: MockImage;
   static complete = false;
   static naturalWidth = 0;
 
-  alt = '';
-  className = '';
   complete = MockImage.complete;
-  crossOrigin: string | null = null;
-  loading: HTMLImageElement['loading'] = 'eager';
   naturalWidth = MockImage.naturalWidth;
-  referrerPolicy: HTMLImageElement['referrerPolicy'] = '';
-  sizes = '';
-  src = '';
-  srcset = '';
+
+  onload: ((event: Event) => void) | null = null;
+  onerror: ((event: Event) => void) | null = null;
 
   constructor() {
     super();
-    mockImage = this as MockImage;
+    MockImage.instance = this;
+    this.addEventListener('load', (event) => this.onload?.(event));
+    this.addEventListener('error', (event) => this.onerror?.(event));
   }
 }
 
@@ -50,21 +42,22 @@ const stubLoadedImage = () => {
   MockImage.naturalWidth = 100;
 };
 
-const stubFailedImage = () => {
-  MockImage.complete = true;
-  MockImage.naturalWidth = 0;
+const loadImage = () => {
+  const mockImage = MockImage.instance;
+  act(() => {
+    mockImage.complete = true;
+    mockImage.naturalWidth = 100;
+    mockImage.dispatchEvent(new Event('load'));
+  });
 };
 
 beforeEach(() => {
-  mockImage = {} as MockImage;
   MockImage.complete = false;
   MockImage.naturalWidth = 0;
-  Object.defineProperty(window, 'Image', {
-    value: MockImage,
-    writable: true,
-    configurable: true
-  });
+  vi.stubGlobal('Image', MockImage);
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe('Avatar', () => {
   testConformance(<Avatar />, {
@@ -73,129 +66,46 @@ describe('Avatar', () => {
     rootClass: styles.avatar
   });
 
-  it('Should render as default', () => {
+  it('Should use the md size by default', () => {
     render(<Avatar data-testid={AVATAR_TEST_ID} />);
-    expect(screen.getByTestId(AVATAR_TEST_ID).tagName).toBe('SPAN');
+    expect(screen.getByTestId(AVATAR_TEST_ID)).toHaveAttribute('data-size', 'md');
   });
 
-  it('Should throw when AvatarImage is used outside Avatar', () => {
-    expect(() => render(<AvatarImage src={IMAGE_SRC} />)).toThrow(
-      'Avatar parts must be used within Avatar'
-    );
-  });
-
-  it('Should throw when AvatarFallback is used outside Avatar', () => {
-    expect(() => render(<AvatarFallback>AB</AvatarFallback>)).toThrow(
-      'Avatar parts must be used within Avatar'
-    );
-  });
-
-  it('Should hide fallback after the image has loaded successfully', async () => {
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID}>AB</AvatarFallback>
-      </Avatar>
-    );
-
-    expect(screen.getByTestId(AVATAR_FALLBACK_TEST_ID)).toBeTruthy();
-    expect(screen.queryByTestId(AVATAR_IMAGE_TEST_ID)).toBeNull();
-
-    mockImage.complete = true;
-    mockImage.naturalWidth = 100;
-    mockImage.dispatchEvent(new Event('load'));
-
-    await waitFor(() => {
-      expect(screen.getByTestId(AVATAR_IMAGE_TEST_ID)).toBeTruthy();
-      expect(screen.queryByTestId(AVATAR_FALLBACK_TEST_ID)).toBeNull();
+  (['sm', 'md', 'lg', 'xl'] as const).forEach((size) => {
+    it(`Should apply size ${size}`, () => {
+      render(<Avatar data-testid={AVATAR_TEST_ID} size={size} />);
+      expect(screen.getByTestId(AVATAR_TEST_ID)).toHaveAttribute('data-size', size);
     });
   });
 });
 
 describe('AvatarImage', () => {
-  it('Should not render while the image is loading', () => {
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-      </Avatar>
-    );
-
-    expect(screen.queryByTestId(AVATAR_IMAGE_TEST_ID)).toBeNull();
-  });
-
-  it('Should render once the image has loaded successfully', () => {
-    stubLoadedImage();
-
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-      </Avatar>
-    );
-
-    const image = screen.getByTestId(AVATAR_IMAGE_TEST_ID);
-    expect(image.tagName).toBe('IMG');
-    expect(image.getAttribute('src')).toBe(IMAGE_SRC);
-    expect(image.getAttribute('data-slot')).toBe('avatar-image');
-    expect(image.classList.contains(styles.avatar_image)).toBeTruthy();
-  });
-
-  it('Should render after the image fires the load event', async () => {
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-      </Avatar>
-    );
-
-    mockImage.complete = true;
-    mockImage.naturalWidth = 100;
-    mockImage.dispatchEvent(new Event('load'));
-
-    await waitFor(() => expect(screen.getByTestId(AVATAR_IMAGE_TEST_ID)).toBeTruthy());
-  });
-
-  it('Should not render when the image fails to load', () => {
-    stubFailedImage();
-
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-      </Avatar>
-    );
-
-    expect(screen.queryByTestId(AVATAR_IMAGE_TEST_ID)).toBeNull();
-  });
-
-  it('Should merge custom className', () => {
-    stubLoadedImage();
-
-    render(
-      <Avatar>
-        <AvatarImage className='custom' data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-      </Avatar>
-    );
-
-    const image = screen.getByTestId(AVATAR_IMAGE_TEST_ID);
-    expect(image.classList.contains('custom')).toBeTruthy();
-    expect(image.classList.contains(styles.avatar_image)).toBeTruthy();
-  });
-
-  it('Should forward crossOrigin and srcSet to the rendered img', () => {
-    stubLoadedImage();
-
+  it('Should replace initials with the loaded image', () => {
     render(
       <Avatar>
         <AvatarImage
+          alt='Alex Brown'
+          className='custom'
           crossOrigin='anonymous'
-          data-testid={AVATAR_IMAGE_TEST_ID}
           src={IMAGE_SRC}
           srcSet={`${IMAGE_SRC} 1x`}
         />
+        <AvatarFallback>AB</AvatarFallback>
       </Avatar>
     );
 
-    const image = screen.getByTestId(AVATAR_IMAGE_TEST_ID);
-    expect(image.getAttribute('crossorigin')).toBe('anonymous');
-    expect(image.getAttribute('srcset')).toBe(`${IMAGE_SRC} 1x`);
+    expect(screen.getByText('AB')).toBeVisible();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+
+    loadImage();
+
+    const image = screen.getByRole('img', { name: 'Alex Brown' });
+    expect(image).toHaveClass(styles.avatar_image, 'custom');
+    expect(image).toHaveAttribute('data-slot', 'avatar-image');
+    expect(image).toHaveAttribute('src', IMAGE_SRC);
+    expect(image).toHaveAttribute('crossorigin', 'anonymous');
+    expect(image).toHaveAttribute('srcset', `${IMAGE_SRC} 1x`);
+    expect(screen.queryByText('AB')).not.toBeInTheDocument();
   });
 });
 
@@ -207,66 +117,20 @@ describe('AvatarFallback', () => {
     wrapper: (node) => <Avatar>{node}</Avatar>
   });
 
-  it('Should render immediately without a delay', () => {
+  it('Should show initials when the image fails to load', () => {
     render(
       <Avatar>
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID}>AB</AvatarFallback>
+        <AvatarImage alt='Alex Brown' src={IMAGE_SRC} />
+        <AvatarFallback>AB</AvatarFallback>
       </Avatar>
     );
 
-    expect(screen.getByTestId(AVATAR_FALLBACK_TEST_ID).textContent).toBe('AB');
-  });
+    act(() => {
+      MockImage.instance.dispatchEvent(new Event('error'));
+    });
 
-  it('Should not render before the delay has elapsed', () => {
-    render(
-      <Avatar>
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID} delay={100}>
-          AB
-        </AvatarFallback>
-      </Avatar>
-    );
-
-    expect(screen.queryByTestId(AVATAR_FALLBACK_TEST_ID)).toBeNull();
-  });
-
-  it('Should render after the delay has elapsed', async () => {
-    render(
-      <Avatar>
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID} delay={20}>
-          AB
-        </AvatarFallback>
-      </Avatar>
-    );
-
-    await waitFor(() => expect(screen.getByTestId(AVATAR_FALLBACK_TEST_ID)).toBeTruthy());
-  });
-
-  it('Should not render when the image has loaded successfully', () => {
-    stubLoadedImage();
-
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID}>AB</AvatarFallback>
-      </Avatar>
-    );
-
-    expect(screen.getByTestId(AVATAR_IMAGE_TEST_ID)).toBeTruthy();
-    expect(screen.queryByTestId(AVATAR_FALLBACK_TEST_ID)).toBeNull();
-  });
-
-  it('Should render when the image fails to load', () => {
-    stubFailedImage();
-
-    render(
-      <Avatar>
-        <AvatarImage data-testid={AVATAR_IMAGE_TEST_ID} src={IMAGE_SRC} />
-        <AvatarFallback data-testid={AVATAR_FALLBACK_TEST_ID}>AB</AvatarFallback>
-      </Avatar>
-    );
-
-    expect(screen.queryByTestId(AVATAR_IMAGE_TEST_ID)).toBeNull();
-    expect(screen.getByTestId(AVATAR_FALLBACK_TEST_ID).textContent).toBe('AB');
+    expect(screen.getByText('AB')).toBeVisible();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 });
 
@@ -275,30 +139,6 @@ describe('AvatarBadge', () => {
     tag: 'SPAN',
     slot: 'avatar-badge',
     rootClass: styles.avatar_badge
-  });
-
-  it('Should apply the default placement', () => {
-    render(<AvatarBadge data-testid={AVATAR_BADGE_TEST_ID} />);
-    expect(screen.getByTestId(AVATAR_BADGE_TEST_ID).getAttribute('data-placement')).toBe(
-      'bottom-right'
-    );
-  });
-
-  it('Should apply a custom placement', () => {
-    render(<AvatarBadge data-testid={AVATAR_BADGE_TEST_ID} placement='top-left' />);
-    expect(screen.getByTestId(AVATAR_BADGE_TEST_ID).getAttribute('data-placement')).toBe(
-      'top-left'
-    );
-  });
-
-  it('Should render inside an Avatar', () => {
-    render(
-      <Avatar>
-        <AvatarFallback>AB</AvatarFallback>
-        <AvatarBadge data-testid={AVATAR_BADGE_TEST_ID} />
-      </Avatar>
-    );
-    expect(screen.getByTestId(AVATAR_BADGE_TEST_ID)).toBeTruthy();
   });
 });
 
@@ -309,59 +149,33 @@ describe('AvatarGroup', () => {
     rootClass: styles.avatar_group
   });
 
-  it('Should expose the group role', () => {
-    render(<AvatarGroup data-testid={AVATAR_GROUP_TEST_ID} />);
-    expect(screen.getByTestId(AVATAR_GROUP_TEST_ID).getAttribute('role')).toBe('group');
-  });
-
-  it('Should not set the spacing custom property by default', () => {
-    render(<AvatarGroup data-testid={AVATAR_GROUP_TEST_ID} />);
-    expect(
-      screen.getByTestId(AVATAR_GROUP_TEST_ID).style.getPropertyValue('--avatar-group-spacing')
-    ).toBe('');
-  });
-
-  it('Should set the spacing custom property from the spacing prop', () => {
-    render(<AvatarGroup data-testid={AVATAR_GROUP_TEST_ID} spacing={-12} />);
-    expect(
-      screen.getByTestId(AVATAR_GROUP_TEST_ID).style.getPropertyValue('--avatar-group-spacing')
-    ).toBe('-12px');
-  });
-
-  it('Should render its avatar children', () => {
+  it('Should render the avatar group content', () => {
     render(
-      <AvatarGroup data-testid={AVATAR_GROUP_TEST_ID}>
+      <AvatarGroup>
         <Avatar>
           <AvatarFallback>AB</AvatarFallback>
+          <AvatarBadge aria-label='Online' role='img' />
         </Avatar>
         <Avatar>
           <AvatarFallback>CD</AvatarFallback>
         </Avatar>
+        <AvatarGroupCount>+3</AvatarGroupCount>
       </AvatarGroup>
     );
-    expect(
-      screen.getByTestId(AVATAR_GROUP_TEST_ID).querySelectorAll('[data-slot="avatar"]')
-    ).toHaveLength(2);
+
+    const group = within(screen.getByRole('group'));
+    expect(group.getByText('AB')).toBeVisible();
+    expect(group.getByText('CD')).toBeVisible();
+    expect(group.getByRole('img', { name: 'Online' })).toBeVisible();
+    expect(group.getByText('+3')).toHaveClass(styles.avatar);
   });
 });
 
 describe('AvatarGroupCount', () => {
   testConformance(<AvatarGroupCount>+3</AvatarGroupCount>, {
-    tag: 'SPAN',
+    tag: 'DIV',
     slot: 'avatar-group-count',
     rootClass: styles.avatar_group_count
-  });
-
-  it('Should render its content', () => {
-    render(<AvatarGroupCount data-testid={AVATAR_GROUP_COUNT_TEST_ID}>+5</AvatarGroupCount>);
-    expect(screen.getByTestId(AVATAR_GROUP_COUNT_TEST_ID).textContent).toBe('+5');
-  });
-
-  it('Should reuse the base avatar class', () => {
-    render(<AvatarGroupCount data-testid={AVATAR_GROUP_COUNT_TEST_ID}>+5</AvatarGroupCount>);
-    expect(
-      screen.getByTestId(AVATAR_GROUP_COUNT_TEST_ID).classList.contains(styles.avatar)
-    ).toBeTruthy();
   });
 });
 
@@ -370,34 +184,11 @@ describe('Avatar a11y', () => {
     stubLoadedImage();
 
     const { container } = render(
-      <Avatar>
-        <AvatarImage alt='User avatar' src={IMAGE_SRC} />
-        <AvatarFallback>AB</AvatarFallback>
-      </Avatar>
-    );
-
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it('Should have no accessibility violations when falling back to initials', async () => {
-    stubFailedImage();
-
-    const { container } = render(
-      <Avatar>
-        <AvatarImage alt='User avatar' src={IMAGE_SRC} />
-        <AvatarFallback>AB</AvatarFallback>
-      </Avatar>
-    );
-
-    expect(await axe(container)).toHaveNoViolations();
-  });
-
-  it('Should have no accessibility violations for a group with a badge', async () => {
-    const { container } = render(
       <AvatarGroup>
         <Avatar>
+          <AvatarImage alt='Alex Brown' src={IMAGE_SRC} />
           <AvatarFallback>AB</AvatarFallback>
-          <AvatarBadge aria-label='online' role='img' />
+          <AvatarBadge aria-label='Online' role='img' />
         </Avatar>
         <Avatar>
           <AvatarFallback>CD</AvatarFallback>

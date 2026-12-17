@@ -20,7 +20,7 @@ import {
 
 import styles from './select.module.css';
 
-const SIZES: SelectSize[] = ['sm', 'lg'];
+const SIZES: SelectSize[] = ['sm', 'md', 'lg'];
 
 const TRIGGER_TEST_ID = 'select-trigger';
 const VALUE_TEST_ID = 'select-value';

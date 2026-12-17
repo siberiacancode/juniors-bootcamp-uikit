@@ -4,7 +4,7 @@ import { expect, it } from 'vitest';
 import type { ButtonSize, ButtonVariant } from './button';
 
 import { testConformance } from '../../../../tests/describe-conformance';
-import { Button } from './button';
+import { Button, buttonVariants } from './button';
 
 import styles from './button.module.css';
 
@@ -17,6 +17,11 @@ testConformance(<Button>Button</Button>, {
   tag: 'BUTTON',
   slot: 'button',
   rootClass: styles.button
+});
+
+it('Should expose the default classes through buttonVariants', () => {
+  const classes = buttonVariants().split(' ');
+  expect(classes).toEqual(expect.arrayContaining([styles.button, styles.primary, styles.md]));
 });
 
 it('Should render as default', () => {

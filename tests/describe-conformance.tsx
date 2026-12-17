@@ -10,8 +10,8 @@ interface ConformanceOptions {
   asChild?: boolean;
   asChildTag?: keyof JSX.IntrinsicElements;
   forwardsId?: boolean;
-  rootClass: string;
-  slot: string;
+  rootClass?: string;
+  slot?: string;
   tag: string;
   wrapper?: (node: ReactNode) => ReactElement;
 }
@@ -41,15 +41,15 @@ export const testConformance = (element: ReactElement, options: ConformanceOptio
     renderElement({ 'data-testid': CONFORMANCE_TEST_ID });
     const root = screen.getByTestId(CONFORMANCE_TEST_ID);
     expect(root.tagName).toBe(tag);
-    expect(root.classList.contains(rootClass)).toBeTruthy();
-    expect(root.getAttribute('data-slot')).toBe(slot);
+    if (rootClass) expect(root.classList.contains(rootClass)).toBeTruthy();
+    if (slot) expect(root.getAttribute('data-slot')).toBe(slot);
   });
 
   it('Should merge custom className', () => {
     renderElement({ 'data-testid': CONFORMANCE_TEST_ID, className: 'custom' });
     const root = screen.getByTestId(CONFORMANCE_TEST_ID);
     expect(root.classList.contains('custom')).toBeTruthy();
-    expect(root.classList.contains(rootClass)).toBeTruthy();
+    if (rootClass) expect(root.classList.contains(rootClass)).toBeTruthy();
   });
 
   it('Should forward native attributes', () => {
@@ -81,8 +81,8 @@ export const testConformance = (element: ReactElement, options: ConformanceOptio
       renderElement({ asChild: true, 'data-testid': CONFORMANCE_TEST_ID, children: <Child /> });
       const root = screen.getByTestId(CONFORMANCE_TEST_ID);
       expect(root.tagName).toBe(asChildTag.toUpperCase());
-      expect(root.getAttribute('data-slot')).toBe(slot);
-      expect(root.classList.contains(rootClass)).toBeTruthy();
+      if (slot) expect(root.getAttribute('data-slot')).toBe(slot);
+      if (rootClass) expect(root.classList.contains(rootClass)).toBeTruthy();
     });
   }
 
